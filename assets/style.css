@@ -328,3 +328,27 @@ details.card p { margin: 0; }
 .sp-live { font-size: 14px; color: var(--muted); min-height: 2.8em; font-style: italic; }
 .sp-result { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px; }
 .sp-result audio { width: 100%; }
+
+/* ---- Small Business Owner: canvas and calculators ---- */
+.bcanvas { margin: 18px 0; }
+.bc-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.bc-bar button, .calc button { font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
+.bc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+@media (max-width: 640px) { .bc-grid { grid-template-columns: 1fr; } }
+.bc-cell { display: flex; flex-direction: column; gap: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.bc-cell b { font-size: 15px; } .bc-cell span { font-size: 13px; color: var(--muted); }
+.bc-cell textarea { font: inherit; font-size: 15px; border: 1px solid var(--line); border-radius: 6px; padding: 6px; background: var(--bg); color: var(--ink); resize: vertical; }
+.bc-customers, .bc-problem, .bc-offer { border-color: var(--accent); }
+.calc { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 14px; margin: 18px 0; }
+.calc-title { font-weight: 600; margin-bottom: 8px; }
+.calc-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px 14px; }
+.cf { display: flex; flex-direction: column; gap: 3px; font-size: 14px; color: var(--muted); }
+.cf-in { display: flex; align-items: center; gap: 4px; color: var(--ink); }
+.cf input { font: inherit; width: 100%; min-width: 0; padding: 7px 9px; border: 1.5px solid var(--line-strong); border-radius: 8px; background: var(--bg); color: var(--ink); }
+.calc-out { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+.cbar { display: flex; height: 22px; border-radius: 6px; overflow: hidden; }
+.clegend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; margin: 6px 0; }
+.clegend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
+.cbig { font-size: 17px; margin: 8px 0; padding: 10px 12px; border-radius: 8px; background: var(--good-soft); }
+.cbig.bad { background: var(--bad-soft); }
+.cchart { width: 100%; height: auto; display: block; }

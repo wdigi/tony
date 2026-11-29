@@ -1,6 +1,83 @@
 /* Self-check questions for every lesson.
    Format per lesson: [question, [choices], index of the right choice, why]. */
 window.QUIZ = {
+"business/lesson-0.html": [
+ ["Which three canvas boxes decide everything else?", ["Costs, numbers, channels", "Customers, problem, offer", "Revenue, proof, why you", "Logo, name, website"], 1, "Who you serve, what hurts them and what you sell. Get these right first."],
+ ["What makes something a business rather than a hobby?", ["It has a logo", "People pay for it, again and again, for more than it costs you", "It took a long time to build", "Your friends like it"], 1, "A great idea nobody pays for is a hobby. Fine, but know which you're building."],
+ ["In a small company, who wears the six hats?", ["Six departments", "Mostly the owner, until they can hand some to people or tools", "The accountant", "Nobody"], 1, "The hats an owner avoids are where small businesses usually fail."],
+ ["You can't fill a canvas box. What does that mean?", ["The idea is bad", "That's the next thing to find out", "Leave it blank forever", "Make something up"], 1, "Mark guesses with “?” and go find out."],
+ ["Which offers a free review of your business plan in Toronto?", ["The CRA", "The Toronto Small Business Enterprise Centre", "Your bank's ATM", "Nobody does that"], 1, "Free consultations and plan reviews, plus help registering."]
+],
+"business/lesson-1.html": [
+ ["Which is the best interview question?", ["Would you buy this for $79?", "Tell me about the last time you changed your menu", "Don't you think this is a great idea?", "How much would you pay?"], 1, "Ask about real past events. Questions about the future get polite, useless answers."],
+ ["What's the strongest proof someone will buy?", ["They say “sounds great”", "They say “call me when it's ready”", "They pay a deposit", "Your family likes it"], 2, "The only proof people will pay is that someone pays."],
+ ["Why pick a narrow niche?", ["It's easier to describe", "It's the only market a tiny company can win; widen later", "Big companies require it", "It's cheaper to print"], 1, "Same problem, can pay, talk to each other, and you can reach them."],
+ ["Who should you mostly avoid interviewing?", ["Strangers in your niche", "Friends and family, because they're too kind", "Busy owners", "People who tried other solutions"], 1, "Kindness hides the truth you need."],
+ ["How should a good interview end?", ["Signing a contract", "Asking who else you should talk to", "Showing your slides", "Arguing your case"], 1, "Introductions lead to more interviews, and often to first customers."]
+],
+"business/lesson-2.html": [
+ ["What should your one-sentence positioning focus on?", ["The parts you use", "The result for a specific customer", "Your company history", "Your awards"], 1, "Customers buy the result, not the Raspberry Pi inside."],
+ ["Which is usually the cheapest marketing for a small firm?", ["TV ads", "Happy customers telling friends", "Billboards", "Paid ads before you know who buys"], 1, "Word of mouth borrows trust from a happy customer."],
+ ["When should you ask for a referral?", ["Never", "At the happy moment, right after something works", "When they're angry", "Only in writing a year later"], 1, "Ask when they're pleased, and make it easy to pass on."],
+ ["A common rule of thumb for what a customer is worth vs what it costs to win one?", ["Equal is fine", "At least 3×", "Half", "It doesn't matter"], 1, "Below 1× every new customer makes you poorer."],
+ ["How many marketing channels should you start with?", ["As many as possible", "Two, done well for three months", "None", "Ten, to test"], 1, "Focus beats spreading thin."]
+],
+"business/lesson-3.html": [
+ ["In a good sales call, who talks most?", ["You", "The client, about two-thirds of the time", "Nobody", "Your partner"], 1, "Questions about their situation do more selling than features."],
+ ["The client says “too expensive”. A good first reply?", ["Drop the price", "“Compared to what?” and link back to what the problem costs them", "End the call", "“That's our price.” and nothing else"], 1, "Help them compare your price to the cost of the problem."],
+ ["What should you do right after saying the price?", ["Apologise", "Stop talking and let them respond", "Offer a discount", "Change the subject"], 1, "The silence after a price is normal."],
+ ["Best way to ask for the order?", ["“Let me know if you're interested.”", "A choice between two yeses: “Tuesday or Thursday?”", "Wait for them to ask", "Send a brochure"], 1, "Most lost sales are lost because nobody asked."],
+ ["Where are most sales actually made?", ["The first contact", "On the third to fifth contact, after most sellers give up", "Never by follow-up", "Only at trade shows"], 1, "Follow up the same day and keep the next date in your calendar."]
+],
+"business/lesson-4.html": [
+ ["Cost $100, price $125. What is the margin?", ["25%", "20%", "125%", "80%"], 1, "Margin compares profit to price: 25 ÷ 125 = 20%. The 25% is markup."],
+ ["For a 20% margin on $500 cost, the price is…", ["$600", "$625", "$520", "$700"], 1, "Price = cost ÷ (1 − margin) = 500 ÷ 0.8 = $625."],
+ ["Break-even means…", ["You've made a big profit", "Money in equals money out for the month", "Your loan is paid off", "You stop paying tax"], 1, "Left of break-even you lose money each month; right of it each sale is profit."],
+ ["Why add a monthly fee to a one-off price?", ["Customers love paying monthly", "Monthly income builds up, is steadier and makes the business worth more", "It avoids tax", "It's required by law"], 1, "Ten customers a year for two years is twenty paying every month."],
+ ["Nobody ever says your price is too expensive. That probably means…", ["Perfect pricing", "You're too cheap", "Customers are rich", "Nothing"], 1, "Raise prices for new customers first."]
+],
+"business/lesson-5.html": [
+ ["How can a profitable business run out of cash?", ["It can't", "It pays for parts and pay before clients pay, and growth widens the gap", "Profit is always cash", "Only through theft"], 1, "Profit is an opinion; cash is a fact."],
+ ["Which helps cash flow most on jobs with parts?", ["60-day terms", "A 30–50% deposit up front", "Sending invoices yearly", "Buying more stock"], 1, "Deposits close the gap and filter out people who weren't serious."],
+ ["When must most businesses register for GST/HST?", ["From day one, always", "When taxable sales go over $30,000 in a quarter or the last four quarters", "Over $1 million", "Never"], 1, "Below that you're a small supplier and may register voluntarily."],
+ ["The HST you collect from customers is…", ["Your profit", "Not yours: it goes to the CRA, so set it aside", "Optional to pay", "A bonus"], 1, "Move it to a separate account the day you're paid."],
+ ["About how long does the CRA generally expect you to keep business records?", ["One year", "Six years", "Three months", "Forever"], 1, "Usually six years. Keep them digital and backed up."]
+],
+"business/lesson-6.html": [
+ ["Which structure limits the owner's personal liability?", ["Sole proprietor", "Partnership", "Corporation", "None"], 2, "A corporation is a separate legal person, though banks often ask for personal guarantees."],
+ ["A contractor writes code for you with no written agreement. Who usually owns the copyright?", ["You, automatically", "The contractor", "The government", "Nobody"], 1, "Get IP assigned to you in writing."],
+ ["Why write a one-page agreement for every job?", ["Lawyers require it", "Most disputes come from two people remembering a conversation differently", "To look serious", "It's for tax"], 1, "Scope, price, timeline, changes, warranty, limits and ending it."],
+ ["What usually happens to patent rights if you show your invention publicly first?", ["Nothing", "You can lose the ability to patent it", "It's automatically patented", "It becomes a trademark"], 1, "Talk to a patent agent before showing it."],
+ ["Electrical products sold in Canada generally need…", ["Nothing", "Certification by an accredited body such as CSA or UL", "Only a nice label", "A website"], 1, "Plan certification time and cost into any product."]
+],
+"business/lesson-7.html": [
+ ["What's the test of a good process?", ["Only the owner can do it", "A new person can do it well from the written steps", "It's long", "It's on a whiteboard"], 1, "Systems let the business work without you."],
+ ["Why have two suppliers for critical parts?", ["To compare logos", "One supplier is a single point of failure", "It's the law", "To get more invoices"], 1, "Shortages happen. Be a good customer too."],
+ ["What is a reorder point?", ["The day stock arrives", "The stock level at which you order more, so it arrives before you run out", "The maximum stock", "A sale price"], 1, "Set from the lead time, plus a little safety stock."],
+ ["Too much stock is a problem because…", ["Shelves break", "It's cash stuck on a shelf", "It's illegal", "It never sells"], 1, "Connects straight to Lesson 5."],
+ ["After a mistake, what should you do?", ["Fix the symptom only", "Fix the cause and update the checklist", "Blame the supplier", "Ignore it"], 1, "So the same mistake can't happen twice."]
+],
+"business/lesson-8.html": [
+ ["Which points to someone being an employee, not a contractor?", ["They use their own tools", "You control how, when and where they work", "They can hire helpers", "They can make a loss"], 1, "The CRA looks at the whole relationship, not the label."],
+ ["If someone is really an employee, you must…", ["Nothing extra", "Run payroll and follow employment standards", "Pay cash only", "Give them shares"], 1, "Income tax, CPP and EI deductions, minimum wage, vacation and holidays."],
+ ["What does vesting do?", ["Gives all shares on day one", "Shares are earned over time, so someone who leaves early doesn't keep a big share", "Removes voting", "Pays dividends"], 1, "Agree it in writing while everyone gets along."],
+ ["Best way to delegate a task?", ["Say “do the install”", "Describe the outcome, give the checklist and limits, check in early", "Do it yourself", "Watch every step"], 1, "Inspect the result, not every step."],
+ ["What helps most with family in the business?", ["No written roles", "Clear written roles, real pay, the same rules, and an easy way to step back", "Talking shop at every dinner", "Special rules for family"], 1, "Keep it about the work."]
+],
+"business/lesson-9.html": [
+ ["The test for a new idea in a small business?", ["Is it exciting?", "Does it help us make the next sale?", "Is it new?", "Did a competitor do it?"], 1, "If not, put it on the parking list."],
+ ["Which growth move has the lowest risk?", ["New offer for new customers", "Selling more of the same offer to the same customers", "Starting a second business", "Moving abroad"], 1, "Start in box 1 and move one step at a time."],
+ ["Which is a real advantage a small firm has over big ones?", ["Bigger budgets", "Niche expertise and personal, fast service", "More staff", "Cheaper prices always"], 1, "Big companies rarely bother to know one niche deeply."],
+ ["How often should you look at your key numbers?", ["Yearly", "Every week", "Never", "Only at tax time"], 1, "Three to five numbers, one screen, every week."],
+ ["Ten ideas at 10% each usually leads to…", ["Ten sales", "Nothing finished, nothing sold", "Fast growth", "A big company"], 1, "Focus beats more."]
+],
+"business/lesson-10.html": [
+ ["How should a pitch start?", ["How you got the idea", "The problem, your solution and proof, in a few sentences", "Your company history", "A joke"], 1, "They should know in 15 seconds why to keep listening."],
+ ["Asked “who are your competitors?”, you should…", ["Say nobody", "Name the real alternatives, including doing nothing, and why customers choose you", "Change the subject", "Criticise them"], 1, "“Nobody” makes you sound naive."],
+ ["Asked about your biggest risk, the best answer is…", ["There aren't any", "Name the real risk and what you're doing about it", "Ask your accountant", "Laugh"], 1, "It shows you understand your business."],
+ ["What makes an ask strong?", ["“Whatever you can give”", "A specific amount for a specific use, linked to your numbers", "A long story", "No ask at all"], 1, "Clear asks get help."],
+ ["Your plan shows the idea doesn't work. Gate result?", ["Fail", "It can be a pass, if your evidence and numbers show it clearly", "Hide it", "Change the numbers"], 1, "Finding out on paper is the cheapest lesson in business."]
+],
 "client-skills/lesson-0.html": [
  ["When you talk to a client, who are you to them?", ["Just a helper", "DiGiKits", "A salesperson", "Nobody in particular"], 1, "To the client, the person on the call is the company. One calm, clear call builds word of mouth."],
  ["Which four skills sit under every client conversation?", ["Talk, sell, close, invoice", "Listen, ask, explain, commit", "Type, fix, test, ship", "Smile, agree, promise, leave"], 1, "Listen to the real problem, ask questions to find it, explain in their words, commit to what's next with a time."],
