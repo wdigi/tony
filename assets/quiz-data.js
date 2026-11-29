@@ -48,6 +48,7 @@ window.QUIZ = {
  ["Why can't an accountant fix a missing vehicle logbook in an audit?", ["They're not allowed to talk to the CRA", "They weren't in the vehicle and can't create records after the fact", "Logbooks aren't needed", "They can, easily"], 1, "Only records made at the time, by you, support the claim. A log written later and presented as original is a false record."],
  ["Unexplained deposits in the business account may be treated as…", ["Nothing", "Unreported income", "A refund", "A loan automatically"], 1, "Keep a paper trail for loans, transfers and gifts."],
  ["After a proposal letter, how long do you usually have to respond?", ["7 days", "30 days", "1 year", "No limit"], 1, "Then, if you disagree with the reassessment, a notice of objection is generally due within 90 days."],
+ ["An accountant saves you far more tax than anyone else could, every year. What's the risk?", ["None, keep them", "Aggressive claims can be reversed in an audit, with interest and penalties, and they fall on you", "The CRA rewards it", "Only the accountant pays"], 1, "A good accountant helps you pay what you owe and not a dollar more, and can defend every line."],
  ["When does the Voluntary Disclosures Program give the most relief?", ["After the audit ends", "When you come forward on your own, before the CRA contacts you", "Only for large companies", "Never"], 1, "Unprompted disclosures get the most penalty and interest relief. Coming forward is cheaper than being found."]
 ],
 "business/lesson-7.html": [
