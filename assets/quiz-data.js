@@ -44,34 +44,41 @@ window.QUIZ = {
  ["About how long does the CRA generally expect you to keep business records?", ["One year", "Six years", "Three months", "Forever"], 1, "Usually six years. Keep them digital and backed up."]
 ],
 "business/lesson-6.html": [
+ ["Your accountant prepared your return. Who is legally responsible for what's on it?", ["The accountant", "You", "The CRA", "Nobody"], 1, "You sign it; it's yours. Using a professional doesn't remove your responsibility for records and answers."],
+ ["Why can't an accountant fix a missing vehicle logbook in an audit?", ["They're not allowed to talk to the CRA", "They weren't in the vehicle and can't create records after the fact", "Logbooks aren't needed", "They can, easily"], 1, "Only records made at the time, by you, support the claim. A log written later and presented as original is a false record."],
+ ["Unexplained deposits in the business account may be treated as…", ["Nothing", "Unreported income", "A refund", "A loan automatically"], 1, "Keep a paper trail for loans, transfers and gifts."],
+ ["After a proposal letter, how long do you usually have to respond?", ["7 days", "30 days", "1 year", "No limit"], 1, "Then, if you disagree with the reassessment, a notice of objection is generally due within 90 days."],
+ ["When does the Voluntary Disclosures Program give the most relief?", ["After the audit ends", "When you come forward on your own, before the CRA contacts you", "Only for large companies", "Never"], 1, "Unprompted disclosures get the most penalty and interest relief. Coming forward is cheaper than being found."]
+],
+"business/lesson-7.html": [
  ["Which structure limits the owner's personal liability?", ["Sole proprietor", "Partnership", "Corporation", "None"], 2, "A corporation is a separate legal person, though banks often ask for personal guarantees."],
  ["A contractor writes code for you with no written agreement. Who usually owns the copyright?", ["You, automatically", "The contractor", "The government", "Nobody"], 1, "Get IP assigned to you in writing."],
  ["Why write a one-page agreement for every job?", ["Lawyers require it", "Most disputes come from two people remembering a conversation differently", "To look serious", "It's for tax"], 1, "Scope, price, timeline, changes, warranty, limits and ending it."],
  ["What usually happens to patent rights if you show your invention publicly first?", ["Nothing", "You can lose the ability to patent it", "It's automatically patented", "It becomes a trademark"], 1, "Talk to a patent agent before showing it."],
  ["Electrical products sold in Canada generally need…", ["Nothing", "Certification by an accredited body such as CSA or UL", "Only a nice label", "A website"], 1, "Plan certification time and cost into any product."]
 ],
-"business/lesson-7.html": [
+"business/lesson-8.html": [
  ["What's the test of a good process?", ["Only the owner can do it", "A new person can do it well from the written steps", "It's long", "It's on a whiteboard"], 1, "Systems let the business work without you."],
  ["Why have two suppliers for critical parts?", ["To compare logos", "One supplier is a single point of failure", "It's the law", "To get more invoices"], 1, "Shortages happen. Be a good customer too."],
  ["What is a reorder point?", ["The day stock arrives", "The stock level at which you order more, so it arrives before you run out", "The maximum stock", "A sale price"], 1, "Set from the lead time, plus a little safety stock."],
  ["Too much stock is a problem because…", ["Shelves break", "It's cash stuck on a shelf", "It's illegal", "It never sells"], 1, "Connects straight to Lesson 5."],
  ["After a mistake, what should you do?", ["Fix the symptom only", "Fix the cause and update the checklist", "Blame the supplier", "Ignore it"], 1, "So the same mistake can't happen twice."]
 ],
-"business/lesson-8.html": [
+"business/lesson-9.html": [
  ["Which points to someone being an employee, not a contractor?", ["They use their own tools", "You control how, when and where they work", "They can hire helpers", "They can make a loss"], 1, "The CRA looks at the whole relationship, not the label."],
  ["If someone is really an employee, you must…", ["Nothing extra", "Run payroll and follow employment standards", "Pay cash only", "Give them shares"], 1, "Income tax, CPP and EI deductions, minimum wage, vacation and holidays."],
  ["What does vesting do?", ["Gives all shares on day one", "Shares are earned over time, so someone who leaves early doesn't keep a big share", "Removes voting", "Pays dividends"], 1, "Agree it in writing while everyone gets along."],
  ["Best way to delegate a task?", ["Say “do the install”", "Describe the outcome, give the checklist and limits, check in early", "Do it yourself", "Watch every step"], 1, "Inspect the result, not every step."],
  ["What helps most with family in the business?", ["No written roles", "Clear written roles, real pay, the same rules, and an easy way to step back", "Talking shop at every dinner", "Special rules for family"], 1, "Keep it about the work."]
 ],
-"business/lesson-9.html": [
+"business/lesson-10.html": [
  ["The test for a new idea in a small business?", ["Is it exciting?", "Does it help us make the next sale?", "Is it new?", "Did a competitor do it?"], 1, "If not, put it on the parking list."],
  ["Which growth move has the lowest risk?", ["New offer for new customers", "Selling more of the same offer to the same customers", "Starting a second business", "Moving abroad"], 1, "Start in box 1 and move one step at a time."],
  ["Which is a real advantage a small firm has over big ones?", ["Bigger budgets", "Niche expertise and personal, fast service", "More staff", "Cheaper prices always"], 1, "Big companies rarely bother to know one niche deeply."],
  ["How often should you look at your key numbers?", ["Yearly", "Every week", "Never", "Only at tax time"], 1, "Three to five numbers, one screen, every week."],
  ["Ten ideas at 10% each usually leads to…", ["Ten sales", "Nothing finished, nothing sold", "Fast growth", "A big company"], 1, "Focus beats more."]
 ],
-"business/lesson-10.html": [
+"business/lesson-11.html": [
  ["How should a pitch start?", ["How you got the idea", "The problem, your solution and proof, in a few sentences", "Your company history", "A joke"], 1, "They should know in 15 seconds why to keep listening."],
  ["Asked “who are your competitors?”, you should…", ["Say nobody", "Name the real alternatives, including doing nothing, and why customers choose you", "Change the subject", "Criticise them"], 1, "“Nobody” makes you sound naive."],
  ["Asked about your biggest risk, the best answer is…", ["There aren't any", "Name the real risk and what you're doing about it", "Ask your accountant", "Laugh"], 1, "It shows you understand your business."],
