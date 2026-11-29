@@ -1,6 +1,55 @@
 /* Self-check questions for every lesson.
    Format per lesson: [question, [choices], index of the right choice, why]. */
 window.QUIZ = {
+"client-skills/lesson-0.html": [
+ ["When you talk to a client, who are you to them?", ["Just a helper", "DiGiKits", "A salesperson", "Nobody in particular"], 1, "To the client, the person on the call is the company. One calm, clear call builds word of mouth."],
+ ["Which four skills sit under every client conversation?", ["Talk, sell, close, invoice", "Listen, ask, explain, commit", "Type, fix, test, ship", "Smile, agree, promise, leave"], 1, "Listen to the real problem, ask questions to find it, explain in their words, commit to what's next with a time."],
+ ["Why does your recorded voice sound strange to you?", ["The microphone is broken", "You hear yourself partly through your own head, so it sounds deeper to you", "Recordings always speed up", "It's a sign you speak badly"], 1, "The recording is how everyone else hears you. Everyone finds it strange at first."],
+ ["Which rung of the ladder gives you the most time to think?", ["A short talk", "A video call", "A written reply", "An in-person demo"], 2, "Written replies let you fix wording. Higher rungs show more of you and give less time, so they need practice."],
+ ["What's the best way to get better at speaking with clients?", ["Read about it", "Practise out loud, play it back, repeat", "Wait for real clients", "Memorise scripts word for word"], 1, "Speaking is a physical skill, like soldering. Out loud, often, with feedback."]
+],
+"client-skills/lesson-1.html": [
+ ["What's a good speaking pace with a client?", ["80–100 words a minute", "About 130–160 words a minute", "200+ words a minute", "As fast as possible"], 1, "Easy to follow, and a little slower on the phone, where they can't see your face."],
+ ["What should you do when you feel an “um” coming?", ["Say “like” instead", "Pause silently for half a second", "Speak faster", "Apologise"], 1, "A short pause sounds calm and confident to the listener, even though it feels long to you."],
+ ["Which things should you say most slowly?", ["Greetings", "Numbers, names and steps", "Jokes", "Goodbyes"], 1, "Those are what clients write down and get wrong when you rush."],
+ ["Why smile on the phone when nobody can see you?", ["You can't hear it anyway", "A smile changes your voice, and people can hear it", "It's polite to the microphone", "It makes you talk faster"], 1, "Warmth is audible, especially on the greeting and the goodbye."],
+ ["You turn to your second screen while talking on a laptop call. What happens?", ["Nothing", "You get quieter and harder to hear", "You get louder", "The call drops"], 1, "Face the microphone. Small turns lose a lot of your voice."]
+],
+"client-skills/lesson-2.html": [
+ ["A client says, “It's acting weird.” What's the best first move?", ["Reset it straight away", "Thank them and ask what it's doing right now", "Ask who broke it", "Say it's probably the Wi-Fi"], 1, "An open question about what they see turns “weird” into something you can fix."],
+ ["Why repeat the problem back to the client?", ["To fill time", "To check you heard right and show you listened", "To sound clever", "Because the recording needs it"], 1, "They can correct you now, before you fix the wrong thing."],
+ ["Which is an open question?", ["Is the light green?", "Since 8:30?", "What happened when you pressed the button?", "Is it plugged in?"], 2, "Open questions get the story. Closed questions confirm details. Start open, finish closed."],
+ ["Which question finds most faults?", ["What colour is it?", "What changed since it last worked?", "Who installed it?", "Do you like it?"], 1, "Cleaning, moving, a power cut, a new device: “what changed?” finds them."],
+ ["Why ask how bad the problem is?", ["To decide how sorry to sound", "A dark screen before an event needs a faster response than on a quiet day", "To charge more", "It isn't needed"], 1, "Urgency changes what you do first."]
+],
+"client-skills/lesson-3.html": [
+ ["What should come first when you explain a fix?", ["The technical cause", "The result: “it's working again”", "The log file", "An apology for the jargon"], 1, "Result first, then just enough of why. Go deeper only if they ask."],
+ ["Which phrase works best for a non-technical client?", ["The Pi's SD card is corrupted", "The little computer's memory card has worn out", "The block device failed", "The filesystem is read-only"], 1, "Name what they can see and use their words."],
+ ["What's the best way to check a client understood?", ["Ask “Do you understand?”", "Ask them to tell you back what they'll do", "Speak louder", "Send a long email"], 1, "People say “yes” to “do you understand?” even when they don't. Telling it back proves it."],
+ ["Why compare voltage drop to a long garden hose?", ["Hoses use electricity", "It borrows something the client already understands", "It's the technical name", "It sounds funny"], 1, "A good comparison is short, familiar, and dropped if it confuses."],
+ ["A client's nephew says it's the router, but it isn't. What do you do?", ["Agree to keep the peace", "Explain what really happened in plain words, without saying anyone was wrong", "Say the nephew is wrong", "Avoid the question"], 1, "Honest and kind. Agreeing with a wrong cause gets the wrong thing replaced."]
+],
+"client-skills/lesson-4.html": [
+ ["Where should the light be on a video call?", ["Behind you", "In front of you", "Above the camera only", "It doesn't matter"], 1, "Light behind you turns you into a dark shape."],
+ ["Which part of a meeting do clients remember most, and people most often skip?", ["Small talk", "The recap: who does what, by when", "The screen share", "The goodbye"], 1, "Do the recap out loud, then put it in the follow-up email."],
+ ["The demo breaks in front of the client. What do you do?", ["Go silent and fix it live", "Stay calm, say so, switch to your backup, investigate afterwards", "Blame their internet", "End the call"], 1, "A demo that breaks well can build more trust than a perfect one."],
+ ["A client asks, “Can it also show the weather?” What do you say?", ["Yes, tomorrow", "Good idea, I'll check with the team and reply by Thursday", "No, it can't", "That costs extra"], 1, "New features, prices and dates aren't yours to promise. Give a time for an answer and pass it on."],
+ ["When should the follow-up email go out?", ["Next week", "Within the same day", "Only if they ask", "Never; the call is enough"], 1, "While it's fresh, with the recap written down."]
+],
+"client-skills/lesson-5.html": [
+ ["An upset client starts shouting about a dark screen during their event. What do you say first?", ["Please calm down", "It's not our fault", "I'm really sorry, that's awful timing. I'm looking at it right now", "I'll open a ticket"], 2, "Acknowledge sincerely and show you're already acting. Facts come later."],
+ ["The event is happening right now. What comes first?", ["Finding the root cause", "The fastest safe fix", "A written report", "A refund"], 1, "Match the urgency: fix first, investigate later."],
+ ["The client asks, “Promise it won't happen again?” Best answer?", ["Yes, I promise", "I can't promise that, but I'll find out why and tell you by tomorrow noon what we'll change", "These things happen", "Ask the founder"], 1, "Promise what you control: the investigation, a time and a plan."],
+ ["The client asks for a refund. What do you do?", ["Say yes", "Say no", "Say it's decided by the owner, pass it on today, and give a time", "Ignore it"], 2, "Money isn't yours to decide. Don't say yes or no; hand it over with a time."],
+ ["Which of these do you ALWAYS hand to your coach?", ["A question about pace", "Money, safety, legal words, repeat problems, abuse", "Any question you can answer", "Thank-you messages"], 1, "Handing over isn't failing. It's the job."]
+],
+"client-skills/lesson-6.html": [
+ ["What are the five parts of a short talk?", ["Hello, slides, slides, slides, bye", "Hook, problem, show, result, next", "Intro, history, details, appendix, questions", "Joke, joke, demo, joke, end"], 1, "One idea people remember beats ten they forget."],
+ ["How should you rehearse?", ["Read a full script silently", "Out loud from five short bullet lines, three times, then to a real person", "Don't rehearse; be natural", "Memorise every word"], 1, "Know your first and last sentences by heart; the middle can stay loose."],
+ ["Someone asks a question you can't answer. What do you say?", ["Guess confidently", "I don't know; I'll find out and follow up", "Change the subject", "That's a bad question"], 1, "A complete, professional answer. Then really follow up."],
+ ["Why repeat a question before answering it?", ["To buy lots of time", "So everyone hears it and you check you understood", "It's a rule of grammar", "To embarrass the asker"], 1, "It also gives you a few seconds to think."],
+ ["What does the coach check in the gate?", ["Perfection", "Habits: repeating back, open questions, plain words, no over-promising, times, a calm voice", "How fast you talk", "How many jokes you tell"], 1, "Habits, not perfection."]
+],
 "extra/ai-technical.html": [
  ["What does fine-tuning change?", ["The context window", "The model's weights", "The system prompt", "The token price"], 1, "Fine-tuning sends the expert back to school: it changes the weights. Slow and costly, rarely the first fix."],
  ["Why does a chat seem to remember earlier messages?", ["The model learns during the chat", "The harness resends the whole transcript every turn", "The model saves notes inside its weights", "It doesn't; it guesses"], 1, "The model is stateless. The harness sends the full conversation again on every turn."],

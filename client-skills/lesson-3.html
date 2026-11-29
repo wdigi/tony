@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Speaking and Client Skills · Lesson 3 · DiGiKits Support Training</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="../index.html">DiGiKits Support Training</a>
+<nav><a href="../index.html">Plan</a><a href="../lessons.html">Lessons</a><a href="../coop.html">Co-op</a><a href="../kit.html">Kit</a><a href="../tools.html">Tools</a><a href="../board.html">Board</a><a href="../search.html">Search</a></nav>
+</div></header>
+<main><div class="wrap">
+<p style="color:var(--muted);margin:0">Speaking and Client Skills · Lesson 3</p><h1>Explaining technical things plainly</h1>
+<p class="lead">You'll know far more about the systems than the client does. That's the point of support. The skill is to share just enough, in words they already use, so they understand what happened and what to do, without feeling talked down to.</p>
+<p class="reminder"><span class="r-icon" aria-hidden="true">📝</span><a href="#how-did-it-feel">Update progress on the message board below ↓</a></p>
+
+<h2 id="zoom">Zoom levels</h2>
+<figure class="fig"><svg class="d" viewBox="0 0 680 225" role="img" aria-label="Four zoom levels of one explanation"><defs><marker id="c3n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar"/></marker><marker id="c3a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-a"/></marker><marker id="c3g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-g"/></marker><marker id="c3r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-r"/></marker><marker id="c3w" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-w"/></marker><marker id="c3v" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-v"/></marker></defs><rect x="20" y="18" width="220" height="40" rx="8" class="b-a"/><text x="32.0" y="43.0" font-size="13" text-anchor="start" class="a" font-weight="700">10 seconds</text><text x="130.0" y="43.0" font-size="11.5" text-anchor="start">“The screen lost its internet after the power cut. It&#x27;s fixed.”</text><rect x="20" y="68" width="360" height="40" rx="8" class="b-v"/><text x="32.0" y="93.0" font-size="13" text-anchor="start" class="v" font-weight="700">1 minute</text><text x="130.0" y="93.0" font-size="11.5" text-anchor="start">+ why it happened, what you changed so it recovers on its own</text><rect x="20" y="118" width="500" height="40" rx="8" class="b-g"/><text x="32.0" y="143.0" font-size="13" text-anchor="start" class="g" font-weight="700">5 minutes</text><text x="130.0" y="143.0" font-size="11.5" text-anchor="start">+ how the Pi gets an address, what the check script does</text><rect x="20" y="168" width="640" height="40" rx="8" class="b-w"/><text x="32.0" y="193.0" font-size="13" text-anchor="start" class="w" font-weight="700">Engineer</text><text x="130.0" y="193.0" font-size="11.5" text-anchor="start">DHCP lease, systemd unit, logs: for your coach or the ticket</text></svg><figcaption>Start at the top. Go one level deeper only when they ask “why?” or “how?”. Most clients are happy at level 1 or 2.</figcaption></figure>
+
+<h2 id="rules">Five rules for plain explaining</h2>
+<ol>
+<li><strong>Result first.</strong> “It's working again” before “here's what happened”.</li>
+<li><strong>Their words, not ours.</strong> They say “the TV”, you say “the TV”, not “the display” or “the HDMI sink”.</li>
+<li><strong>One idea per sentence.</strong> Short sentences, then a pause.</li>
+<li><strong>Things they can see.</strong> “The small black box with a green light” beats “the controller”.</li>
+<li><strong>Check, don't ask “do you understand?”</strong> Ask them to tell it back, or ask what they'll do next.</li>
+</ol>
+
+<h2 id="analogies">Everyday comparisons</h2>
+<p>A good comparison borrows something the client already understands. Use it once, keep it short, and drop it if it confuses.</p>
+<div class="table-scroll"><table>
+<tr><th>Technical thing</th><th>Try saying</th></tr>
+<tr><td>IP address</td><td>The screen's street address on your network, so messages find it</td></tr>
+<tr><td>Router</td><td>The post office for your building's internet</td></tr>
+<tr><td>Restarting a service</td><td>Like closing an app on your phone and opening it again</td></tr>
+<tr><td>Memory card failing</td><td>Like a notebook that's been written and erased so often the pages tear</td></tr>
+<tr><td>Voltage drop on an LED strip</td><td>Like water pressure dropping at the end of a long garden hose</td></tr>
+<tr><td>Software update</td><td>Like a car's service: small fixes, and it runs better after</td></tr>
+</table></div>
+<p class="quiet-note">Pick comparisons from the client's world when you can: a kitchen for a restaurant owner, a show home for a sales-centre manager.</p>
+
+<h2 id="jargon">Spot the jargon</h2>
+<p>Try each one out loud before you open it.</p>
+<details class="card"><summary><strong>“The Pi's SD card is corrupted, so it won't boot.”</strong></summary><p>“The little computer's memory card has worn out, so it can't start. I'll send a new one that's ready to plug in.”</p></details><details class="card"><summary><strong>“Your LED strip has voltage drop at the far end.”</strong></summary><p>“The far end of the light strip isn't getting enough power, like a long hose losing pressure. We'll add power at the far end.”</p></details><details class="card"><summary><strong>“Port 8080 is blocked by your firewall.”</strong></summary><p>“Your internet security is blocking the door the screen uses. Your IT person can open it, and I can tell them exactly which one.”</p></details><details class="card"><summary><strong>“I SSH'd in and restarted the systemd unit.”</strong></summary><p>“I connected to it remotely and restarted the program that shows your page.”</p></details>
+
+<h2 id="role-play">Role-play: explaining the fix</h2>
+<div class="sim" data-sim="explain"></div>
+<script type="application/json" id="sim-explain">{"who": "Mr. Wong, owner of a restaurant with a menu screen", "start": "n1", "nodes": {"n1": {"say": "So what was wrong with my menu screen? My nephew says it's the router.", "choices": [{"t": "The DHCP lease on the Pi expired after the outage and it couldn't renew, so Chromium in kiosk mode hit a timeout.", "s": 0, "fb": "Every word is true, and he understood none of it. That's the engineer level, for the ticket, not the client.", "next": "n2"}, {"t": "After the power cut, the screen's little computer started before your internet was back, so it couldn't load the menu. I restarted it and it's fine now.", "s": 2, "fb": "Plain words, what happened, what you did. Level 1. And you gently answered the router idea without saying the nephew was wrong.", "next": "n2"}, {"t": "Your nephew's right, it's the router.", "s": 0, "fb": "Agreeing to keep things easy, but it's not true. Now the router gets blamed, and maybe replaced, for nothing.", "next": "n2"}]}, "n2": {"say": "Ah, okay. Will it happen again every time the power goes?", "choices": [{"t": "No, never again.", "s": 0, "fb": "Never promise “never”. Power cuts and parts are outside our control.", "next": "n3"}, {"t": "It could have, so I added a small check. Think of it like a waiter who checks the door every minute: if the menu doesn't load, the screen tries again by itself.", "s": 2, "fb": "Honest, plus an everyday comparison from his own world. Level 2, and he can repeat it to his nephew.", "next": "n3"}, {"t": "Maybe. Power cuts are hard to predict.", "s": 1, "fb": "Honest, but it leaves him worried. Say what you've done about it.", "next": "n3"}]}, "n3": {"say": "Okay… so what do I do if it goes black?", "choices": [{"t": "Unplug the black box behind the screen, count to ten, plug it back in. If it's still black after two minutes, call us. Can you tell me back what you'd do?", "s": 2, "fb": "Clear steps, something he can see, a time limit, and a check that he understood. Asking him to say it back is the best test.", "next": "n4"}, {"t": "Just power-cycle the Pi.", "s": 0, "fb": "“Power-cycle” and “Pi” mean nothing to him. Name what he can see and touch.", "next": "n4"}, {"t": "Don't touch anything, just call us.", "s": 1, "fb": "Safe, but it makes him wait for a simple fix he could do in 30 seconds.", "next": "n4"}]}, "n4": {"say": "Unplug the black box, count to ten, plug in, wait two minutes, then call you. Got it.", "choices": [{"t": "Perfect. I'll send you those steps in a text too, with a photo of the box.", "s": 2, "fb": "People forget phone calls. A short written version with a photo is gold.", "next": "end"}, {"t": "Yep, that's it. Bye.", "s": 1, "fb": "Fine, but a written copy would save a future call.", "next": "end"}]}, "end": {"say": "Great, thank you. Much clearer than my nephew!", "end": true}}}</script>
+
+<h2 id="practise">Practise out loud</h2>
+<p>Pick a topic and explain it in one minute to someone who knows nothing about computers. Then try it again in 20 seconds.</p>
+<div class="speech" data-seconds="60" data-prompts='["What a Raspberry Pi is and why we use it in your screen.", "Why your LED strip is dimmer at the far end.", "What happens when you send us a support ticket.", "What “the cloud” means for your system.", "Why your screen needs internet to show the menu."]'></div>
+<div class="card"><p><strong>Practise with Claude.</strong> Open the Claude app, turn on voice mode and paste or say this. Talk out loud, not by typing: that is the whole point.</p><pre><code>Pretend you&#x27;re a 70-year-old shop owner who doesn&#x27;t use computers much. I&#x27;ll explain a technical problem to you. Interrupt me, kindly, whenever I use a word you wouldn&#x27;t know, and ask &#x27;what does that mean?&#x27;. At the end, tell me in your own words what you understood.</code></pre></div>
+
+<h2 id="done-when">Done when</h2>
+<ul class="check"><li>You scored 85% or more in the role-play</li><li>You explained one topic at the 10-second and 1-minute levels</li><li>Claude's “shop owner” could repeat your explanation back correctly</li><li>You made one everyday comparison of your own and tested it on someone at home</li></ul>
+
+<div class="pager"><a href="lesson-2.html">← Lesson 2: Listening and asking good questions</a><a href="lesson-4.html">Lesson 4: Video calls, meetings and live demos →</a></div>
+<p class="reminder"><span class="r-icon" aria-hidden="true">📝</span><a href="#how-did-it-feel">Update progress on the message board below ↓</a></p>
+<section class="board">
+<h2 id="how-did-it-feel">How did this lesson feel?</h2>
+<div class="card feel"><p><strong>Too much, just right, or too easy?</strong> Tell me in a line or two below, and ask anything that wasn't clear. For example: <em>“Client Skills Lesson 3: just right. The role-play was fun, the recording felt strange.”</em></p><p>Be honest. If a lesson is too much, we change the lesson, not you. Take your time; there is no rush.</p><p class="sign">Your coach</p></div>
+<p class="quiet-note">Sign in with your GitHub account to post, or just tap a reaction. Posts are public, so never share passwords or personal details.</p>
+<script src="https://giscus.app/client.js"
+ data-repo="wdigi/tony" data-repo-id="R_kgDOV5dORw"
+ data-category="Announcements" data-category-id="DIC_kwDOV5dOR84DL1hi"
+ data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0"
+ data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy"
+ crossorigin="anonymous" async></script>
+</section>
+</div></main>
+<footer><div class="wrap">DiGiKits Inc. · Training materials · Work at your own pace.</div></footer>
+<script src="../assets/client-skills.js" defer></script>
+<script src="../assets/quiz-data.js" defer></script>
+<script src="../assets/quiz.js" defer></script>
+<script src="../assets/progress-config.js" defer></script>
+<script src="../assets/account.js" defer></script>
+<script src="../assets/progress.js" defer></script>
+</body>
+</html>

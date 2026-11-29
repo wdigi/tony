@@ -287,3 +287,44 @@ details.card p { margin: 0; }
 
 /* Interactive demos: let wide drawings scroll inside the box on phones */
 .demo { overflow-x: auto; }
+
+/* ---- Speaking and Client Skills: role-play simulator ---- */
+.sim { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 14px; margin: 18px 0; }
+.sim-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-weight: 600; margin-bottom: 10px; }
+.sim-best { color: var(--muted); font-weight: 400; font-size: 14px; }
+.sim-log { display: flex; flex-direction: column; gap: 8px; }
+.sim .bub { max-width: 85%; padding: 9px 13px; border-radius: 14px; line-height: 1.45; }
+.sim .bub.them { align-self: flex-start; background: var(--code-bg); border-bottom-left-radius: 4px; }
+.sim .bub.me { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+.sim-fb { align-self: flex-end; max-width: 85%; font-size: 14px; padding: 7px 11px; border-radius: 8px; border-left: 4px solid; }
+.sim-fb.good { border-color: var(--good); background: var(--good-soft); }
+.sim-fb.ok { border-color: var(--warn); background: var(--accent-soft); }
+.sim-fb.weak { border-color: var(--bad); background: var(--bad-soft); }
+.sim-opts { display: grid; gap: 8px; margin-top: 12px; }
+.sim-ask { font-size: 14px; color: var(--muted); }
+.sim-opts button, .sim-again { text-align: left; font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 8px; cursor: pointer;
+  border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); }
+.sim-opts button:hover { border-color: var(--accent); background: var(--accent-soft); }
+.sim-end { margin-top: 14px; padding: 12px; border-radius: 10px; background: var(--accent-soft); }
+.sim-again { display: block; margin-top: 10px; text-align: center; }
+
+/* ---- Speech coach ---- */
+.speech { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 14px; margin: 18px 0; }
+.sp-head { display: flex; justify-content: space-between; font-weight: 600; }
+.sp-time { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 400; }
+.sp-prompt { margin: 10px 0; padding: 10px 12px; background: var(--accent-soft); border-radius: 8px; }
+.sp-label { color: var(--muted); font-size: 14px; }
+.sp-next { font-size: 14px; }
+.sp-bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin: 10px 0; }
+.sp-fill { height: 100%; width: 0; background: var(--accent); transition: width .25s linear; }
+.sp-bar.over .sp-fill { background: var(--warn); }
+.sp-rec { font: inherit; padding: 10px 20px; border-radius: 999px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+.sp-rec.on { background: var(--bad); }
+.sp-rec:disabled { opacity: .5; cursor: default; }
+.sp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 6px; text-align: center; }
+.sp-stats div { background: var(--code-bg); border-radius: 8px; padding: 8px 4px; }
+.sp-stats b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+.sp-stats span { font-size: 13px; color: var(--muted); }
+.sp-live { font-size: 14px; color: var(--muted); min-height: 2.8em; font-style: italic; }
+.sp-result { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px; }
+.sp-result audio { width: 100%; }
