@@ -1,6 +1,13 @@
 /* Self-check questions for every lesson.
    Format per lesson: [question, [choices], index of the right choice, why]. */
 window.QUIZ = {
+"business/lesson-12.html": [
+ ["What's the one rule behind both ways of meeting people?", ["Always pitch early", "Be genuine: no hidden agenda", "Only meet useful people", "Collect business cards"], 1, "The help, or the ask, is real whether or not business ever comes of it."],
+ ["Why does asking a small favour often build trust?", ["People like being in charge", "People who help you tend to like you more (the Ben Franklin effect)", "It's a sales trick", "It doesn't"], 1, "Ask small, thank them, tell them how it went, and return the favour later."],
+ ["You don't feel any real interest in someone. What should you do?", ["Pretend", "Don't pretend; build empathy first by imagining their situation", "Ignore them", "Pitch anyway"], 1, "Their shoes → empathy → TLC → genuine. It can't be faked for long."],
+ ["What's our founder's maximum length for one burst of flow?", ["10 minutes", "One hour", "Four hours", "All day"], 1, "Then rest. Like HIIT: sprint, recover, sprint again."],
+ ["In the chop-wood story, what changed after the master's practice?", ["His work", "His mind was where his hands were", "He stopped chopping wood", "He worked faster"], 1, "Same work; full attention. Multitasking is a lie."]
+],
 "business/lesson-0.html": [
  ["Which three canvas boxes decide everything else?", ["Costs, numbers, channels", "Customers, problem, offer", "Revenue, proof, why you", "Logo, name, website"], 1, "Who you serve, what hurts them and what you sell. Get these right first."],
  ["What makes something a business rather than a hobby?", ["It has a logo", "People pay for it, again and again, for more than it costs you", "It took a long time to build", "Your friends like it"], 1, "A great idea nobody pays for is a hobby. Fine, but know which you're building."],
