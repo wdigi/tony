@@ -6,6 +6,8 @@ window.QUIZ = {
  ["Why does asking a small favour often build trust?", ["People like being in charge", "People who help you tend to like you more (the Ben Franklin effect)", "It's a sales trick", "It doesn't"], 1, "Ask small, thank them, tell them how it went, and return the favour later."],
  ["You don't feel any real interest in someone. What should you do?", ["Pretend", "Don't pretend; build empathy first by imagining their situation", "Ignore them", "Pitch anyway"], 1, "Their shoes → empathy → TLC → genuine. It can't be faked for long."],
  ["What's our founder's maximum length for one burst of flow?", ["10 minutes", "One hour", "Four hours", "All day"], 1, "Then rest. Like HIIT: sprint, recover, sprint again."],
+ ["Our founder's biggest lesson about time and money?", ["Spend as little money as possible, whatever it takes", "I was too careful: too much time, too little money", "Always borrow more", "Money doesn't matter"], 1, "Your time isn't free. Spend money where it speeds you up, and keep a cash cushion for emergencies."],
+ ["Why get help before you need it?", ["Help is cheap", "Help takes time to arrive: people need training and partners need trust", "It looks good", "You shouldn't"], 1, "Wait until you're overwhelmed and it comes too late."],
  ["In the chop-wood story, what changed after the master's practice?", ["His work", "His mind was where his hands were", "He stopped chopping wood", "He worked faster"], 1, "Same work; full attention. Multitasking is a lie."]
 ],
 "business/lesson-0.html": [
