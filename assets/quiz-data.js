@@ -158,6 +158,13 @@ window.QUIZ = {
  ["Which of these does NOT lower the token bill?", ["Prompt caching", "Starting a fresh session when the task changes", "Attaching every document 'just in case'", "Summarizing old turns"], 2, "Stuffing the window costs more and adds noise: that's the whole cabinet."],
  ["An AI controls a motor. Where must the speed limit live?", ["In the prompt", "In firmware or a controller the model can't talk past", "In the model's memory", "In a polite request"], 1, "The model proposes; something deterministic disposes. Limits live outside the model, and interlocks stay hardware."]
 ],
+"physical-ai/lesson-9.html": [
+ ["When AI makes producing words and code cheap, what tends to become more valuable?", ["Typing faster", "Choosing what's worth making, checking it, doing real work and being trusted", "Memorising more commands", "Nothing changes"], 1, "When something gets cheap, the things around it get valuable: choosing, checking, doing and trust."],
+ ["What does being “T-shaped” mean?", ["Knowing only one thing", "A little about many areas, plus one area known deeply", "Knowing everything deeply", "Working in a T-shaped office"], 1, "The wide bar lets you imagine; the deep leg lets you judge whether AI is right."],
+ ["Why keep practising Linux by hand if AI can give you the commands?", ["You shouldn't; it's old-fashioned", "So you can check the AI instead of having to believe it", "Because AI can't use Linux", "To type faster"], 1, "Your deep leg is what lets you spot a confident wrong answer."],
+ ["A new AI tool changes how replies are drafted. What does a person who does well do?", ["Ignore it until forced", "Calmly try it on safe test cases and share what works", "Use it on real customers right away without checking", "Complain about it"], 1, "Tools keep changing; calmly learning the next one is the skill that lasts."],
+ ["Why is Physical AI support a good place to be in the AI era?", ["AI can't help with it at all", "It combines using AI, real-world hands and people's trust, which together are rare", "It pays the most", "Nobody else wants it"], 1, "Each skill alone is common. All three together is rare."]
+],
 "physical-ai/lesson-8.html": [
  ["At DiGiKits, who makes the final decision on safety, money and customer promises?", ["Claude", "A person", "Whoever is fastest", "The automatic tests"], 1, "Claude drafts and helps; people decide; tests and hardware have the final word on whether it works."],
  ["What is a level 3 use of AI?", ["Asking one question", "Capturing a method so Claude does a job the same way every time", "Turning the computer off", "Buying a new laptop"], 1, "Writing the method down (for example as a skill) makes good work repeatable for the whole team."],

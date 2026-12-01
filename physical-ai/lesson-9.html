@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Physical AI Systems · Lesson 9 · DiGiKits Support Training</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.demo{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px;margin:18px 0}
+.demo .d-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.demo .d-title{font-weight:600}
+.demo button.b{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer}
+.demo button.b[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.demo svg{width:100%;height:auto;display:block}
+.demo .detail{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;min-height:8em}
+.demo .detail h4{margin:0 0 4px}
+.demo .detail p{margin:0 0 6px}
+.bars .row{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.bars .track{height:18px;border-radius:9px;background:var(--code-bg);overflow:hidden}
+.bars .fill{height:100%;border-radius:9px;transition:width .9s ease}
+.bars .down .fill{background:var(--amber)}
+.bars .up .fill{background:var(--good)}
+.bars h4{margin:12px 0 2px;font-size:15px}
+.trait{cursor:pointer}
+.trait circle{fill:var(--surface);stroke:var(--line-strong);stroke-width:2;transition:fill .25s,stroke .25s}
+.trait.on circle{fill:var(--accent-soft);stroke:var(--accent);stroke-width:3}
+.trait text{fill:var(--ink)}
+.trait:focus{outline:none}.trait:focus-visible circle{stroke:var(--accent);stroke-width:3.5}
+.radar-wrap{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:720px){.radar-wrap{grid-template-columns:300px 1fr}}
+.sliders label{display:grid;grid-template-columns:1fr 110px 22px;gap:8px;align-items:center;font-size:14.5px;margin:6px 0}
+.sliders input{width:100%}
+.scn .opts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.scn .opts button{font:inherit;font-size:14.5px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;flex:1;min-width:200px;text-align:left}
+.scn .opts button.right{border-color:var(--good);background:var(--good-soft)}
+.scn .opts button.wrong{border-color:var(--bad);background:var(--bad-soft)}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="../index.html">DiGiKits Support Training</a>
+<nav><a href="../index.html">Plan</a><a href="../lessons.html">Lessons</a><a href="../coop.html">Co-op</a><a href="../kit.html">Kit</a><a href="../tools.html">Tools</a><a href="../board.html">Board</a><a href="../search.html">Search</a></nav>
+</div></header>
+<main><div class="wrap">
+<p style="color:var(--muted);margin:0">Physical AI Systems · Lesson 9</p><h1>Who does well in the AI era</h1>
+<p class="lead">Every big new tool changes which skills are rare and which are everywhere. Tractors didn't end farming; they changed what a good farmer does all day. AI is doing the same to almost every job, including yours. This lesson is about the kind of person who does well when AI is part of every workday, and how to become more like that person, starting this week.</p>
+<div class="card"><p style="margin:0"><strong>Nobody knows the future exactly.</strong> Not the founder, not Claude, not the experts on the news. This lesson is our best honest thinking, not a promise. The good news: every trait in it can be learned, at any age, and none of them needs you to be a genius.</p></div>
+<p class="reminder"><span class="r-icon" aria-hidden="true">📝</span><a href="#how-did-it-feel">Update progress on the message board below ↓</a></p>
+
+<h2 id="cheap-and-rare">What gets cheap, what gets rare</h2>
+<p>A simple rule from economics: when something becomes cheap and easy, the things <em>around</em> it become more valuable. When printing became cheap, knowing what was worth printing became valuable. AI makes many kinds of “thinking work” cheap. So what becomes valuable? Press the button to switch between before and after.</p>
+<div class="demo" id="shift">
+<div class="d-head"><span class="d-title">Value of a skill at work (a rough picture, not exact numbers)</span><button class="b" id="sBtn" type="button" aria-pressed="false">Show: with AI</button></div>
+<div class="bars" id="bars" aria-live="polite"></div>
+<p class="quiet-note" id="sNote" style="margin:8px 0 0">Before AI: being able to do the steps yourself was most of the job.</p>
+</div>
+<p>Notice the pattern. AI is great at <strong>producing</strong>: words, code, drawings, answers. It's much weaker at <strong>choosing</strong> what's worth producing, <strong>checking</strong> it against the real world, <strong>doing</strong> it with real hands on real things, and <strong>being trusted</strong> by another person. That's where people who do well spend their time.</p>
+
+<h2 id="eight-traits">Eight traits of people who do well</h2>
+<p>Here's the person who does well in the AI era, drawn as eight traits around one centre. Click any trait to see what it means, an example from DiGiKits, and one thing to try. Or press Play.</p>
+<div class="demo" id="wheel">
+<div class="d-head"><span class="d-title">The AI-era person</span><button class="b" id="wPlay" type="button" aria-pressed="false">▶ Play</button></div>
+<svg viewBox="0 0 600 360" role="img" aria-label="Eight traits arranged in a circle around the words you plus AI: problem finder, big-picture thinker, good asker, good judge, tool builder, real-world hands, people and trust, finisher">
+<circle cx="300" cy="180" r="128" fill="none" stroke="var(--line-strong)" stroke-width="2" stroke-dasharray="6 6"/>
+<g id="tnodes"></g>
+<text x="300" y="176" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ink)">you + AI</text>
+<text x="300" y="196" font-size="12" text-anchor="middle" fill="var(--muted)">a team, not a swap</text>
+</svg>
+<div class="detail" id="wDetail" aria-live="polite"></div>
+</div>
+
+<div class="card feel"><p style="font-size:19px;margin-bottom:6px"><strong>“There's got to be a better way. I'm going to have to fix it. If it's not me, who else?”</strong></p><p>That's what our founder says to himself whenever he runs into something clumsy, slow or broken. It's where most DiGiKits projects come from. In the AI era this habit is worth more than ever, because the distance between “there's got to be a better way” and actually building it has shrunk from months to days.</p><p class="sign">Our founder's habit</p></div>
+
+<h2 id="t-shaped">A correction: big picture, plus one deep leg</h2>
+<p>Earlier lessons said that in the AI era you only need the concepts and the big picture, then imagination and brainstorming with AI. That's true for <em>most</em> topics. But there's a catch: to judge whether AI is right, you need to know at least one area <strong>deeply</strong>. Otherwise you can't tell a good answer from a confident wrong one. People call this being “T-shaped”.</p>
+<figure class="fig"><svg class="d" viewBox="0 0 640 250" role="img" aria-label="A T shape: the wide top bar is a little knowledge of many areas, the deep leg is one area known well">
+<rect x="40" y="24" width="560" height="56" rx="10" class="b-a"/>
+<g font-size="12.5" text-anchor="middle"><text x="100" y="57">Linux</text><text x="170" y="57">networks</text><text x="240" y="57">LEDs</text><text x="320" y="57" font-weight="700">sensors</text><text x="395" y="57">3D</text><text x="460" y="57">business</text><text x="540" y="57">clients</text></g>
+<text x="320" y="16" font-size="12" text-anchor="middle" class="q">wide: a little about many things (enough to imagine and connect)</text>
+<rect x="270" y="80" width="100" height="148" rx="10" class="b-g"/>
+<text x="320" y="130" font-size="14" text-anchor="middle" font-weight="700">your deep</text><text x="320" y="148" font-size="14" text-anchor="middle" font-weight="700">area</text>
+<text x="320" y="176" font-size="12" text-anchor="middle" class="q">e.g. support:</text><text x="320" y="192" font-size="12" text-anchor="middle" class="q">Pi + Linux</text>
+<path d="M392 110 H470" class="ln"/><text x="478" y="105" font-size="12.5">deep enough to spot</text><text x="478" y="121" font-size="12.5">when AI is wrong</text>
+<path d="M248 200 H170" class="ln"/><text x="40" y="195" font-size="12.5">deep enough to</text><text x="40" y="211" font-size="12.5">be trusted by clients</text>
+</svg><figcaption>The wide bar lets you <b>imagine</b>. The deep leg lets you <b>judge</b>. For you, Phases 1 to 3 are building that leg.</figcaption></figure>
+<div class="card accent"><p style="margin:0"><strong>So keep doing the hard practice.</strong> Typing the Linux commands yourself, fixing the broken Pi with no hints, reading the logs: that's not old-fashioned. It's what makes you the person who can check the AI, instead of the person who has to believe it.</p></div>
+
+<h2 id="struggles">Who struggles, and the turn they can make</h2>
+<p>Nobody is stuck on one side. Each row is a habit, and each habit can be changed.</p>
+<div class="table-scroll"><table>
+<tr><th>Struggles</th><th>Does well</th></tr>
+<tr><td>Waits to be told what to do</td><td>Notices problems and says “there's got to be a better way”</td></tr>
+<tr><td>Memorises steps without knowing why</td><td>Understands the why, so can handle the case nobody wrote down</td></tr>
+<tr><td>Copies AI answers straight through</td><td>Checks AI answers, and owns the result</td></tr>
+<tr><td>Refuses to touch AI (“it's cheating”)</td><td>Uses AI as a teammate every day, and keeps getting better at asking</td></tr>
+<tr><td>Lives only on a screen</td><td>Can also make real things work: wires, boards, machines, rooms</td></tr>
+<tr><td>Starts ten things, finishes none</td><td>Finishes, ships and shows the work</td></tr>
+<tr><td>Hides mistakes</td><td>Says “I got that wrong, here's the fix” early</td></tr>
+<tr><td>Panics when things change</td><td>Stays calm: problems are normal, learning is normal</td></tr>
+</table></div>
+<p>The last row matters more than it looks. AI tools change every few months. The person who does well isn't the one who learned the “right” tool once. It's the one who is calm about learning the next one.</p>
+
+<h2 id="why-physical">Why Physical AI is a good place to be</h2>
+<p>AI got very good at the screen world first: text, code, pictures. The physical world is harder. A real LED controller has heat, dust, loose wires and a customer standing beside it. That's the world DiGiKits works in, and the world you're training for.</p>
+<figure class="fig"><svg class="d" viewBox="0 0 640 270" role="img" aria-label="Three overlapping circles: AI skills, real-world hands-on skills and people skills. The centre where all three overlap is labelled you, DiGiKits support.">
+<circle cx="270" cy="110" r="72" class="b-a" opacity=".9"/><circle cx="370" cy="110" r="72" class="b-w" opacity=".9"/><circle cx="320" cy="170" r="72" class="b-g" opacity=".9"/>
+<text x="150" y="60" font-size="13.5" text-anchor="end" font-weight="700">Using AI well</text><path d="M155 56 L210 72" class="ln"/>
+<text x="490" y="60" font-size="13.5" font-weight="700">Real-world hands</text><path d="M485 56 L430 72" class="ln"/>
+<text x="430" y="238" font-size="13.5" font-weight="700">People and trust</text><path d="M425 234 L375 214" class="ln"/>
+<text x="320" y="138" font-size="14" text-anchor="middle" font-weight="700">you</text>
+<text x="320" y="264" font-size="12" text-anchor="middle" class="q">Each circle alone is common. All three together is rare, and that's the point.</text>
+</svg><figcaption>A support person at DiGiKits uses AI to find the fault, knows the hardware well enough to check it, and is the calm human the customer trusts.</figcaption></figure>
+
+<h2 id="scenarios">Who does better? Four short cases</h2>
+<p>Pick the person you think will do better in each case. There's a short reason after each pick.</p>
+<div class="demo scn" id="scn"></div>
+
+<h2 id="self-check">Your own trait map</h2>
+<p>Move each slider to where you honestly are today: 1 is “not yet”, 5 is “strong”. The shape shows your profile. Everyone has a lumpy shape, including our founder. Nobody sees this but you; it stays in your own browser.</p>
+<div class="demo">
+<div class="radar-wrap">
+<svg id="radar" viewBox="-20 -10 340 320" role="img" aria-label="A radar chart of your eight trait scores"></svg>
+<div><div class="sliders" id="sliders"></div><p id="rTip" style="margin:10px 0 0" aria-live="polite"></p></div>
+</div>
+</div>
+
+<h2 id="hands-on">Hands-on</h2>
+<h3 id="map">1. Make your map, then pick one</h3>
+<p>Fill in the trait map above. Pick <strong>one</strong> of your two lowest traits to grow over the next 30 days. Just one; trying to fix everything at once is the “starts ten things” habit.</p>
+<h3 id="coach">2. Make Claude your 30-day coach</h3>
+<p>Ask Claude something like this, with your own trait filled in:</p>
+<pre>I'm training to be a technical support person at a small Physical AI company
+(Raspberry Pi, Linux, LED controllers). I want to get better at being a
+"finisher" over the next 30 days. Give me one small daily practice I can do
+in 15 minutes, a way to tell if it's working, and a question to ask myself
+each Friday. Keep it simple. Push back if my goal is vague.</pre>
+<h3 id="better-way">3. Find one “better way”</h3>
+<p>This week, notice one thing in your day (in the lab, at home, anywhere) that's slow, clumsy or annoying. Write one line: <em>“There's got to be a better way to…”</em> Then ask Claude for three possible fixes. Post your line and the best fix on the board below. You don't have to build it.</p>
+
+<h2 id="done-when">Done when</h2>
+<ul class="check">
+<li>I can explain what AI makes cheap and what becomes more valuable</li>
+<li>I can name the eight traits and give a DiGiKits example of at least four</li>
+<li>I can explain the T shape: why the big picture needs one deep leg</li>
+<li>I can say why Physical AI and support are a good place to be in the AI era</li>
+<li>I made my trait map and chose one trait to grow for 30 days</li>
+<li>I asked Claude to be my coach for that trait</li>
+<li>I posted my “there's got to be a better way” line on the board</li>
+</ul>
+
+<div class="pager"><a href="lesson-8.html">← Lesson 8: How DiGiKits uses Claude</a><a href="../lessons.html">All lessons →</a></div>
+<p class="reminder"><span class="r-icon" aria-hidden="true">📝</span><a href="#how-did-it-feel">Update progress on the message board below ↓</a></p>
+<section class="board">
+<h2 id="how-did-it-feel">How did this lesson feel?</h2>
+<div class="card feel"><p><strong>Too much, just right, or too easy?</strong> Tell me in a line or two below, and ask anything that wasn't clear. For example: <em>“Lesson 9: just right. My weakest trait is finishing, so that's my 30 days.”</em></p><p>Be honest. If a lesson is too much, we change the lesson, not you. Take your time; there is no rush.</p><p class="sign">Your coach</p></div>
+<p class="quiet-note">Sign in with your GitHub account to post, or just tap a reaction. Posts are public, so never share passwords, keys, IP addresses or personal details.</p>
+<script src="https://giscus.app/client.js"
+ data-repo="wdigi/tony" data-repo-id="R_kgDOV5dORw"
+ data-category="Announcements" data-category-id="DIC_kwDOV5dOR84DL1hi"
+ data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0"
+ data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy"
+ crossorigin="anonymous" async></script>
+</section>
+</div></main>
+<footer><div class="wrap">DiGiKits Inc. · Training materials · Work at your own pace.</div></footer>
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+  /* 1. What gets cheap, what gets rare */
+  var skills = [
+    { n: "Typing out code or text by hand", before: 85, after: 30, d: "down" },
+    { n: "Remembering facts and commands", before: 75, after: 25, d: "down" },
+    { n: "Making a first draft", before: 70, after: 20, d: "down" },
+    { n: "Knowing which problem is worth solving", before: 55, after: 92, d: "up" },
+    { n: "Checking if an answer is really right", before: 45, after: 88, d: "up" },
+    { n: "Making real hardware work", before: 60, after: 85, d: "up" },
+    { n: "Being trusted by a client", before: 60, after: 90, d: "up" },
+    { n: "Finishing and shipping", before: 55, after: 85, d: "up" }
+  ];
+  var bars = $("bars"), bh = "<h4>Getting cheaper</h4>";
+  skills.forEach(function (s, i) {
+    if (i === 3) bh += "<h4>Getting more valuable</h4>";
+    bh += '<div class="row ' + s.d + '"><span>' + s.n + '</span><div class="track"><div class="fill" data-i="' + i + '" style="width:' + s.before + '%"></div></div></div>';
+  });
+  bars.innerHTML = bh;
+  var withAI = false;
+  $("sBtn").addEventListener("click", function () {
+    withAI = !withAI;
+    bars.querySelectorAll(".fill").forEach(function (f) { var s = skills[+f.dataset.i]; f.style.width = (withAI ? s.after : s.before) + "%"; });
+    this.setAttribute("aria-pressed", withAI ? "true" : "false");
+    this.textContent = withAI ? "Show: before AI" : "Show: with AI";
+    $("sNote").textContent = withAI ? "With AI: producing is cheap. Choosing, checking, doing and being trusted are where the value moved." : "Before AI: being able to do the steps yourself was most of the job.";
+  });
+
+  /* 2. Eight traits */
+  var traits = [
+    { t: "Problem finder", sh: "Problems", s: "Notices what's slow, broken or annoying, and wants to fix it.", ex: "Our founder's “there's got to be a better way” habit. Most DiGiKits products began as somebody's annoyance.", tr: "Keep a “better way” note on your phone. Add one line a day." },
+    { t: "Big-picture thinker", sh: "Big picture", s: "Knows a little about many layers and how they connect.", ex: "The Physical AI loop: sensor, ADC, CPU, network, cloud, back to an actuator. You don't need every detail, but you need the map.", tr: "Draw the loop for any device in your home: a thermostat, a doorbell." },
+    { t: "Good asker", sh: "Asking", s: "Gives AI (and people) context, a clear goal and the format wanted.", ex: "Lesson 8: “LED strip broken, help” versus a request with the board, the symptom and what's already checked.", tr: "Before every AI request this week, add one line of context you'd normally skip." },
+    { t: "Good judge", sh: "Judging", s: "Can tell a good answer from a confident wrong one, and owns the result.", ex: "Claude suggests a command. You check it's safe on a test Pi before it goes near a customer.", tr: "Ask Claude “how sure are you, and how could I check?” after an answer." },
+    { t: "Tool builder", sh: "Tools", s: "Turns a job done once into a tool or method that does it every time.", ex: "Lesson 8's four levels. A solved support case becomes a knowledge-base article, so the next case is faster.", tr: "Pick one thing you did twice this week. Write the steps down." },
+    { t: "Real-world hands", sh: "Hands-on", s: "Can make physical things work: wiring, boards, screens, machines.", ex: "A Big Screen that won't boot in a client's showroom. AI can suggest causes; someone has to reseat the cable.", tr: "Fix or build one small physical thing at home this month." },
+    { t: "People and trust", sh: "People", s: "Listens, explains plainly, stays calm, and is someone clients want to call again.", ex: "The Speaking and Client Skills series. Customers buy from people they trust, even when AI did half the work.", tr: "On your next call or chat, ask one more question before you answer." },
+    { t: "Finisher", sh: "Finishing", s: "Gets things done, shipped and shown, not just started.", ex: "In the AI era, ideas and drafts are cheap. A working, tested, delivered thing is still rare.", tr: "Finish one small thing you've left half-done, and show someone." }
+  ];
+  var N = traits.length, R = 128, cx = 300, cy = 180, tg = $("tnodes"), th = "";
+  function pos(i) { var a = -Math.PI / 2 + i * 2 * Math.PI / N; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; }
+  traits.forEach(function (t, i) {
+    var p = pos(i), w = t.t.split(" "), l1 = w.slice(0, Math.ceil(w.length / 2)).join(" "), l2 = w.slice(Math.ceil(w.length / 2)).join(" ");
+    th += '<g class="trait" data-i="' + i + '" tabindex="0" role="button" aria-label="' + t.t + '"><circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="40"/>';
+    th += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] - (l2 ? 4 : -4)).toFixed(1) + '" font-size="11.5" font-weight="700" text-anchor="middle">' + l1 + "</text>";
+    if (l2) th += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 12).toFixed(1) + '" font-size="11.5" font-weight="700" text-anchor="middle">' + l2 + "</text>";
+    th += "</g>";
+  });
+  tg.innerHTML = th;
+  var tn = tg.querySelectorAll(".trait"), ti = 0, wt = null;
+  function showT(i) {
+    ti = i; tn.forEach(function (n, k) { n.classList.toggle("on", k === i); });
+    var t = traits[i];
+    $("wDetail").innerHTML = "<h4>" + (i + 1) + " · " + t.t + "</h4><p>" + t.s + '</p><p style="color:var(--muted)"><strong>At DiGiKits:</strong> ' + t.ex + '</p><p style="color:var(--muted)"><strong>Try this:</strong> ' + t.tr + "</p>";
+  }
+  function wStop() { if (wt) { clearInterval(wt); wt = null; } $("wPlay").setAttribute("aria-pressed", "false"); $("wPlay").textContent = "▶ Play"; }
+  tn.forEach(function (n, i) {
+    n.addEventListener("click", function () { wStop(); showT(i); });
+    n.addEventListener("keydown", function (e) { if (e.key === " " || e.key === "Enter") { e.preventDefault(); wStop(); showT(i); } });
+  });
+  $("wPlay").addEventListener("click", function () {
+    if (wt) { wStop(); return; }
+    if (reduce) { showT((ti + 1) % N); return; }
+    $("wPlay").setAttribute("aria-pressed", "true"); $("wPlay").textContent = "⏸ Pause";
+    wt = setInterval(function () { showT((ti + 1) % N); }, 4200);
+  });
+  showT(0);
+
+  /* 3. Scenarios */
+  var cases = [
+    { q: "A customer's LED controller shows the wrong colours. Who does better?", a: ["Sam pastes Claude's first answer straight into the reply", "Lee asks Claude for likely causes, checks them against the wiring photo, then replies"], r: 1, why: "Same tool, same speed, but Lee checked. Lee's customer gets the right fix the first time and trusts DiGiKits more." },
+    { q: "A new AI tool comes out that changes how support replies are drafted. Who does better?", a: ["Kim tries it for a week on test cases and shares what worked", "Pat waits until someone forces them to use it"], r: 0, why: "Tools will keep changing. Calmly trying new ones, safely, is the skill that never goes out of date." },
+    { q: "Both have the same idea for a dashboard that shows every Pi's health. Who does better?", a: ["Alex plans five more features before building anything", "Jo builds a rough version in two days with Claude and shows the coach"], r: 1, why: "Ideas and plans are cheap now. A rough working thing you can show is worth more than a perfect plan." },
+    { q: "A showroom Big Screen is dark during a client visit. Who does better?", a: ["Robin calmly checks power, the cable and the logs while explaining plainly to the client", "Chris searches online for twenty minutes without saying anything"], r: 0, why: "Real-world hands plus people skills. AI can't reseat a cable or reassure a client standing beside you." }
+  ];
+  var scn = $("scn"), sh = "";
+  cases.forEach(function (c, i) {
+    sh += '<div class="c" data-i="' + i + '" style="' + (i ? "border-top:1px solid var(--line);padding-top:10px;margin-top:10px" : "") + '"><p style="margin:0"><strong>' + (i + 1) + ".</strong> " + esc(c.q) + '</p><div class="opts">';
+    c.a.forEach(function (o, k) { sh += '<button type="button" data-k="' + k + '">' + esc(o) + "</button>"; });
+    sh += '</div><p class="why" style="margin:0;color:var(--muted)" aria-live="polite"></p></div>';
+  });
+  scn.innerHTML = sh;
+  scn.querySelectorAll(".c").forEach(function (box) {
+    var c = cases[+box.dataset.i];
+    box.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        box.querySelectorAll("button").forEach(function (x) { x.classList.remove("right", "wrong"); });
+        var k = +b.dataset.k;
+        b.classList.add(k === c.r ? "right" : "wrong");
+        if (k !== c.r) box.querySelectorAll("button")[c.r].classList.add("right");
+        box.querySelector(".why").textContent = (k === c.r ? "Yes. " : "Not quite. ") + c.why;
+      });
+    });
+  });
+
+  /* 4. Trait map (radar) */
+  var KEY = "aiEraTraitMap", vals;
+  try { vals = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { vals = null; }
+  if (!vals || vals.length !== N) vals = traits.map(function () { return 3; });
+  var rad = $("radar"), rc = 150, rr = 110, sl = $("sliders"), slh = "";
+  traits.forEach(function (t, i) {
+    slh += '<label><span>' + t.t + '</span><input type="range" min="1" max="5" step="1" value="' + vals[i] + '" data-i="' + i + '" aria-label="' + t.t + ' score"><b id="v' + i + '">' + vals[i] + "</b></label>";
+  });
+  sl.innerHTML = slh;
+  function pt(i, v) { var a = -Math.PI / 2 + i * 2 * Math.PI / N, r = rr * v / 5; return [(rc + r * Math.cos(a)).toFixed(1), (rc + r * Math.sin(a)).toFixed(1)]; }
+  function draw() {
+    var h = "";
+    for (var ring = 1; ring <= 5; ring++) {
+      var ps = []; for (var i = 0; i < N; i++) ps.push(pt(i, ring).join(","));
+      h += '<polygon points="' + ps.join(" ") + '" fill="none" stroke="var(--line)" stroke-width="1"/>';
+    }
+    for (var j = 0; j < N; j++) {
+      var e = pt(j, 5), lab = pt(j, 6.05);
+      h += '<line x1="150" y1="150" x2="' + e[0] + '" y2="' + e[1] + '" stroke="var(--line)"/>';
+      h += '<text x="' + lab[0] + '" y="' + lab[1] + '" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="var(--muted)">' + traits[j].sh + "</text>";
+    }
+    var poly = vals.map(function (v, k) { return pt(k, v).join(","); }).join(" ");
+    h += '<polygon points="' + poly + '" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5" fill-opacity=".85"/>';
+    vals.forEach(function (v, k) { var p = pt(k, v); h += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.5" fill="var(--accent)"/>'; });
+    rad.innerHTML = h;
+    var order = vals.map(function (v, k) { return [v, k]; }).sort(function (a, b) { return a[0] - b[0]; });
+    var low = order.slice(0, 2).map(function (x) { return traits[x[1]].t; });
+    var high = traits[order[N - 1][1]].t;
+    $("rTip").innerHTML = "<strong>Grow next:</strong> " + low[0] + " or " + low[1] + ". <strong>Lean on:</strong> " + high + ". Pick one to grow for 30 days.";
+  }
+  sl.querySelectorAll("input").forEach(function (inp) {
+    inp.addEventListener("input", function () {
+      var i = +inp.dataset.i; vals[i] = +inp.value; $("v" + i).textContent = inp.value; draw();
+      try { localStorage.setItem(KEY, JSON.stringify(vals)); } catch (e) {}
+    });
+  });
+  draw();
+})();
+</script>
+<script src="../assets/quiz-data.js" defer></script>
+<script src="../assets/quiz.js" defer></script>
+<script src="../assets/progress-config.js" defer></script>
+<script src="../assets/account.js" defer></script>
+<script src="../assets/progress.js" defer></script>
+</body>
+</html>

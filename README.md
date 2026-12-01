@@ -3,7 +3,7 @@
 Training materials for DiGiKits technical support, published with GitHub Pages.
 
 - `index.html` — plan and roadmap
-- `physical-ai/` — Physical AI Systems series (`lesson-0.html`: history of computers, then lessons 1–7)
+- `physical-ai/` — Physical AI Systems series (`lesson-0.html`: history of computers, then lessons 1–9)
 - `phase-1/` — Raspberry Pi and Linux, one page per week
 - `client-skills/` — Speaking and Client Skills series (lessons 0–6); `assets/client-skills.js` runs the speech coach and the role-play calls
 - `business/` — Small Business Owner section, a mini MBA (lessons 0–13); `assets/business.js` runs the canvas and calculators; example company Lumo Works is made up
