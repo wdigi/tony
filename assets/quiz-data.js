@@ -221,6 +221,13 @@ window.QUIZ = {
  ["In the DiGiKits pipeline, who decides whether a change merges?", ["The AI", "CI decides alone", "A person reviewing the pull request", "Nobody, it merges by itself"], 2, "The AI drafts and CI checks, but a person reviews and decides."],
  ["A merged change broke the live site. What's the calm fix?", ["SSH in and edit files on the server", "Revert the pull request so the pipeline deploys the previous version", "Turn off CI", "Delete the repo"], 1, "Revert through the pipeline, then add a test that would have caught the bug."]
 ],
+"extra/tech-stack.html": [
+ ["How does a DiGiKits app reach a sensor or motor?", ["Through the Raspberry Pi's GPIO pins", "Over the network, through a microcontroller", "Directly from the cloud server", "Through a USB cable to the phone"], 1, "The system rule: computer, network, then a controller. We never use Pi GPIO."],
+ ["Which language and tool does DiGiKits firmware use?", ["MicroPython in Thonny", "C/C++ with the Arduino framework, built with PlatformIO", "JavaScript in the browser", "Python FastAPI"], 1, "Firmware is C/C++ on the Arduino framework, built with PlatformIO in VS Code."],
+ ["Why does the LLM sit on its own layer?", ["It is faster that way", "So the app can switch AI providers without a rewrite", "Because Claude requires it", "To save disk space"], 1, "Loose layers mean Claude is the default but never a lock-in."],
+ ["What does the DiGiKits server side run on?", ["Python FastAPI in Docker on a DigitalOcean server", "A laptop under a desk", "Excel macros", "The phone itself"], 0, "FastAPI, Docker Compose and Caddy on a DigitalOcean Ubuntu server."],
+ ["The 4-pin module connector matches which pin order?", ["USB-C", "Adafruit STEMMA QT: GND, V+, SDA, SCL", "HDMI", "It changes on every board"], 1, "Same order as STEMMA QT, so adapter cables are wired 1:1."]
+],
 "extra/deploy.html": [
  ["What does deploying an app mean?", ["Writing the code", "Copying it to an always-on computer, starting it, and making it reachable", "Deleting old versions", "Printing the README"], 1, "Deploying puts the code on a server, runs it, and gives people a way to reach it."],
  ["What does the DNS A record do?", ["Encrypts the website", "Turns a name like app.example.com into the server's IP address", "Starts Docker", "Blocks hackers"], 1, "DNS is the phone book: the A record points the name at the server's IP."],

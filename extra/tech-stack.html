@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Extra session · The DiGiKits tech stack · DiGiKits Support Training</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="../index.html">DiGiKits Support Training</a>
+<nav><a href="../index.html">Plan</a><a href="../lessons.html">Lessons</a><a href="../coop.html">Co-op</a><a href="../kit.html">Kit</a><a href="../tools.html">Tools</a><a href="../board.html">Board</a><a href="../search.html">Search</a></nav>
+</div></header>
+<main><div class="wrap">
+<p style="color:var(--muted);margin:0">Extra session · Software track</p><h1>The DiGiKits tech stack</h1>
+<p class="lead">Every tool we use to build software, firmware and hardware at DiGiKits, on one page. Read it once to get the big picture, then come back to it whenever you meet a name you don't know.</p>
+<div class="card"><p><strong>Who this page is for</strong></p>
+<p><strong>Software track (co-op):</strong> this one is for you. Read it in your first week.</p>
+<p style="margin:0"><strong>Support track (Phases 1–4):</strong> read it for interest; it helps when a customer asks "what is this built with?"</p></div>
+<p class="reminder"><span class="r-icon" aria-hidden="true">📝</span><a href="#how-did-it-feel">Update progress on the message board below ↓</a></p>
+
+<h2 id="big-picture">The big picture</h2>
+<p>Three layers: the <strong>cloud</strong> where we plan, store and host; the <strong>software</strong> people use; and the <strong>devices</strong> that touch the physical world. One rule ties them together: apps never drive hardware pins directly. They always talk to a microcontroller over the network.</p>
+<figure class="fig"><svg class="d" viewBox="0 0 680 330" role="img" aria-label="DiGiKits stack: Claude, GitHub and DigitalOcean in the cloud; the LLM layer, apps and server in software; computer, controller and sensors, motors and LEDs in devices. Apps reach hardware only through a networked microcontroller.">
+<defs><marker id="ts1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar"/></marker></defs>
+<g font-size="12.5" font-weight="700" class="q"><text x="14" y="26">CLOUD</text><text x="14" y="128">SOFTWARE</text><text x="14" y="230">DEVICES</text></g>
+<g text-anchor="middle">
+<rect x="14" y="36" width="196" height="60" rx="8" class="b-v"/><text x="112" y="61" font-size="13.5" font-weight="700">Claude</text><text x="112" y="79" font-size="12" class="q">plans, writes, reviews code</text>
+<rect x="242" y="36" width="196" height="60" rx="8" class="b"/><text x="340" y="61" font-size="13.5" font-weight="700">GitHub</text><text x="340" y="79" font-size="12" class="q">all code, CI/CD pipeline</text>
+<rect x="470" y="36" width="196" height="60" rx="8" class="b-g"/><text x="568" y="61" font-size="13.5" font-weight="700">DigitalOcean</text><text x="568" y="79" font-size="12" class="q">runs our apps in Docker</text>
+<rect x="14" y="138" width="196" height="60" rx="8" class="b-v"/><text x="112" y="163" font-size="13.5" font-weight="700">LLM layer</text><text x="112" y="181" font-size="12" class="q">Claude by default, swappable</text>
+<rect x="242" y="138" width="196" height="60" rx="8" class="b-a"/><text x="340" y="163" font-size="13.5" font-weight="700">Apps and web</text><text x="340" y="181" font-size="12" class="q">React + TypeScript, three.js</text>
+<rect x="470" y="138" width="196" height="60" rx="8" class="b-a"/><text x="568" y="163" font-size="13.5" font-weight="700">Server</text><text x="568" y="181" font-size="12" class="q">Python FastAPI</text>
+<rect x="14" y="240" width="196" height="60" rx="8" class="b"/><text x="112" y="265" font-size="13.5" font-weight="700">Computer</text><text x="112" y="283" font-size="12" class="q">Raspberry Pi or other</text>
+<rect x="242" y="240" width="196" height="60" rx="8" class="b-w" stroke-width="2.5"/><text x="340" y="265" font-size="13.5" font-weight="700">Controller</text><text x="340" y="283" font-size="12" class="q">on the network, C/C++</text>
+<rect x="470" y="240" width="196" height="60" rx="8" class="b"/><text x="568" y="265" font-size="13.5" font-weight="700">Sensors, motors, LEDs</text><text x="568" y="283" font-size="12" class="q">the physical world</text>
+</g>
+<g stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#ts1)">
+<line x1="211" y1="66" x2="239" y2="66"/><line x1="439" y1="66" x2="467" y2="66"/>
+<line x1="568" y1="97" x2="568" y2="135"/>
+<line x1="241" y1="168" x2="213" y2="168"/><line x1="469" y1="168" x2="441" y2="168"/>
+<path d="M340 199 L340 220 L112 220 L112 237"/>
+<line x1="211" y1="270" x2="239" y2="270"/><line x1="439" y1="270" x2="467" y2="270"/>
+</g>
+<text x="225" y="258" font-size="11" text-anchor="middle" class="q">network</text>
+</svg><figcaption>The controller (amber, bold) is the gate: computers run the apps, and only the networked microcontroller touches sensors, motors and LEDs.</figcaption></figure>
+
+<h2 id="how-we-work">How we work</h2>
+<ul>
+<li><strong>Claude</strong> is the daily development partner: planning, system architecture, coding and code review, in the Claude app on desktop, web and phone.</li>
+<li><strong>GitHub</strong> holds everything. We keep no "only copy" on anyone's laptop: code lives on GitHub and is worked on from there.</li>
+<li><strong>One project template</strong>: every new product repo is copied from it, so the folders, the stack and the CI/CD workflow are the same everywhere (<a href="pipeline.html">pipeline session</a>).</li>
+<li><strong>GitHub Actions</strong> runs the tests on every pull request and deploys main to the server.</li>
+<li><strong>VS Code</strong> is still used for firmware, because PlatformIO runs inside it.</li>
+</ul>
+
+<h2 id="apps-and-web">Apps and web</h2>
+<div class="table-scroll"><table>
+<tr><th>Area</th><th>What we use</th></tr>
+<tr><td>Web app</td><td><strong>React + TypeScript</strong>, built with <strong>Vite</strong></td></tr>
+<tr><td>On phones</td><td>The same web app installs like an app (a PWA); later it ships to the App Store and Google Play with <strong>Capacitor</strong> from the same code</td></tr>
+<tr><td>3D in the browser</td><td><strong>three.js</strong></td></tr>
+<tr><td>Server</td><td><strong>Python FastAPI</strong>, with long jobs handled by workers from a <strong>Redis</strong> queue</td></tr>
+<tr><td>Running it</td><td><strong>Docker Compose</strong> and <strong>Caddy</strong> (the web server that adds HTTPS) on a <strong>DigitalOcean</strong> Ubuntu server</td></tr>
+<tr><td>Simple sites</td><td>Static site hosting (this training site runs on GitHub Pages)</td></tr>
+</table></div>
+
+<h2 id="ai-layer">The AI layer</h2>
+<p>Our apps are built as loose layers that aren't glued together. The LLM (the AI model) sits on its own layer, separate from the main application. Claude is the default, but it's optional: an app can switch to another provider without being rewritten. Mix and match, never locked in.</p>
+
+<h2 id="firmware">Firmware</h2>
+<ul>
+<li><strong>C/C++ with the Arduino framework</strong>, built with <strong>PlatformIO</strong> in VS Code. We don't use MicroPython.</li>
+<li>Microcontrollers include the <strong>RP2350</strong>.</li>
+<li>Networking modules: <strong>USR-K6</strong> for wired Ethernet, <strong>USR-WIFI232-B2</strong> for Wi-Fi.</li>
+<li>Motors: plain <strong>CAN</strong> bus through an MCP2515 controller, with smart motors on the bus (<a href="../physical-ai/lesson-6.html">Lesson 6: communication protocols</a>).</li>
+</ul>
+
+<h2 id="hardware">Hardware</h2>
+<div class="card"><p style="margin:0"><strong>The system rule:</strong> computer (Raspberry Pi or other) → network → controller with a network device. We never use the Raspberry Pi's GPIO pins; all hardware goes through a microcontroller.</p></div>
+<ul>
+<li><strong>Computers:</strong> Raspberry Pi 4 and Compute Module 5.</li>
+<li><strong>PCB design:</strong> our own in-house PCB Designer. Parts start from the JLCPCB basic parts list, and our parts library lives on GitHub.</li>
+<li><strong>Design review:</strong> every module gets an automated AI design review against our standards, then a person reviews it.</li>
+<li><strong>Module connector:</strong> JST 1.5 mm, 4 pins, in the same order as Adafruit STEMMA QT (1 GND, 2 V+, 3 SDA, 4 SCL), 5 V on V+, I2C.</li>
+<li><strong>LED lighting connector:</strong> Molex Micro-Fit 3.0, 2×3. LED cables are always 3 wires: black GND, red power, white data.</li>
+<li><strong>Mechanical:</strong> a quick 3D concept at real scale first, then CadQuery (Python) part models (<a href="../phase-4/day-4.html">Phase 4: CadQuery</a>).</li>
+<li><strong>Licence:</strong> every DiGiKits module is open source hardware under CERN-OHL-S.</li>
+</ul>
+
+<h2 id="where-to-start">Where you start</h2>
+<p>On the software track, get comfortable with the web side first: React + TypeScript, Git and pull requests, and the project template. The <a href="../coop.html#path">co-op learning path</a> has the order. Firmware and PCB tools come later; you need to know what they are, not use them on day one.</p>
+
+<h2 id="done-when">Done when</h2>
+<ul class="check">
+<li>I can draw the three layers and say what lives in each</li>
+<li>I can explain why apps never touch Raspberry Pi pins directly</li>
+<li>I know which language and tool our firmware uses</li>
+<li>I can name the parts of the app stack: web app, server, Docker, hosting</li>
+<li>I looked up one name on this page I didn't know before</li>
+</ul>
+<div class="pager"><a href="pipeline.html">← The DiGiKits pipeline and CI/CD</a><a href="../coop.html">Co-op home →</a></div>
+<p class="reminder"><span class="r-icon" aria-hidden="true">📝</span><a href="#how-did-it-feel">Update progress on the message board below ↓</a></p>
+<section class="board">
+<h2 id="how-did-it-feel">How did this page feel?</h2>
+<div class="card feel"><p><strong>Too much, just right, or too easy?</strong> Tell me in a line or two below, and ask about any name that wasn't clear. For example: <em>"Tech stack: just right. What does Caddy do?"</em></p><p>Be honest. If a lesson is too much, we change the lesson, not you.</p><p class="sign">Your coach</p></div>
+<p class="quiet-note">Sign in with your GitHub account to post, or just tap a reaction. Posts are public, so never share passwords, keys, IP addresses or personal details.</p>
+<script src="https://giscus.app/client.js"
+ data-repo="wdigi/tony" data-repo-id="R_kgDOV5dORw"
+ data-category="Announcements" data-category-id="DIC_kwDOV5dOR84DL1hi"
+ data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0"
+ data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy"
+ crossorigin="anonymous" async></script>
+</section>
+</div></main>
+<footer><div class="wrap">DiGiKits Inc. · Training materials · Work at your own pace.</div></footer>
+<script src="../assets/quiz-data.js" defer></script>
+<script src="../assets/quiz.js" defer></script>
+<script src="../assets/progress-config.js" defer></script>
+<script src="../assets/account.js" defer></script>
+<script src="../assets/progress.js" defer></script>
+</body>
+</html>
