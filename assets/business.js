@@ -34,19 +34,43 @@
     proof: "3 restaurants paying by March; at least 2 say they'd recommend us.",
     numbers: "Screens live, monthly recurring revenue, support calls per screen."
   };
+  const COMBAT = [
+    ["target", "Target", "One specific customer: a business, not a market."],
+    ["deciders", "Decision makers", "Who says yes, who signs, who can block it."],
+    ["pain", "Their pain", "In their words. What it costs them."],
+    ["wedge", "Our wedge", "The one small thing we do first that they can't easily get elsewhere."],
+    ["objections", "Objections", "What they'll say, and our honest answer."],
+    ["moves", "Moves with dates", "3–5 steps, each with a date."],
+    ["win", "Win signal", "What tells us it's working: a meeting, a trial, a deposit."],
+    ["walkaway", "Walk-away point", "When we say: “It's good, but it's not for you.”"],
+    ["notes", "Notes", "Anything else to remember."]
+  ];
+  const COMBAT_EX = {
+    target: "A family-run bakery café in the west end, one location, owner works the counter.",
+    deciders: "Owner decides and signs. Her daughter runs the café's social media and will use the screen most.",
+    pain: "Specials written on a chalkboard every morning (20 min); customers can't read it; wrong all afternoon after a sell-out.",
+    wedge: "One screen, specials changed by text message, set up in one evening, in her own colours and fonts.",
+    objections: "“$79 a month adds up” → compare with two hours a week. “I'm not good with tech” → show the text-message change live.",
+    moves: "Dec 3: drop off a printed sample of her menu on a screen. Dec 10: 15-min demo at closing time. Dec 17: 30-day trial installed.",
+    win: "She books the demo herself, and the daughter asks a question about it.",
+    walkaway: "If she wants us to also run her social media or website, we say: “It's good, but it's not for you. We only do the screens.”",
+    notes: "Referred by the pasta restaurant owner. Thank him either way."
+  };
   document.querySelectorAll(".bcanvas").forEach(box => {
-    const key = "tony-canvas:" + (box.dataset.key || "main");
+    const combat = box.dataset.kind === "combat";
+    const SET = combat ? COMBAT : BLOCKS, EX = combat ? COMBAT_EX : EXAMPLE;
+    const key = (combat ? "tony-combat:" : "tony-canvas:") + (box.dataset.key || "main");
     let data = store(key) || {};
     box.innerHTML = '<div class="bc-bar"><button type="button" class="bc-ex">Show Lumo Works example</button> <button type="button" class="bc-copy">Copy as text</button> <span class="bc-saved quiet-note"></span></div><div class="bc-grid"></div><p class="quiet-note">Saved in this browser only. Nobody else sees it unless you copy it out.</p>';
     const grid = box.querySelector(".bc-grid");
     let showingEx = false;
     function draw() {
       grid.innerHTML = "";
-      BLOCKS.forEach(([k, title, hint]) => {
+      SET.forEach(([k, title, hint]) => {
         const c = document.createElement("label"); c.className = "bc-cell bc-" + k;
         c.innerHTML = "<b>" + title + "</b><span>" + hint + "</span>";
         const ta = document.createElement("textarea"); ta.rows = 3;
-        ta.value = showingEx ? EXAMPLE[k] : (data[k] || "");
+        ta.value = showingEx ? EX[k] : (data[k] || "");
         ta.readOnly = showingEx;
         ta.addEventListener("input", () => { data[k] = ta.value; store(key, data); box.querySelector(".bc-saved").textContent = "Saved"; });
         c.appendChild(ta); grid.appendChild(c);
@@ -56,8 +80,8 @@
       showingEx = !showingEx; e.target.textContent = showingEx ? "Back to my canvas" : "Show Lumo Works example"; draw();
     });
     box.querySelector(".bc-copy").addEventListener("click", () => {
-      const src = showingEx ? EXAMPLE : data;
-      const txt = BLOCKS.map(([k, t]) => t + ": " + (src[k] || "")).join("\n");
+      const src = showingEx ? EX : data;
+      const txt = SET.map(([k, t]) => t + ": " + (src[k] || "")).join("\n");
       (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(
         () => box.querySelector(".bc-saved").textContent = "Copied",
         () => { box.querySelector(".bc-saved").textContent = "Copy failed; select the text by hand"; });

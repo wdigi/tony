@@ -352,3 +352,5 @@ details.card p { margin: 0; }
 .cbig { font-size: 17px; margin: 8px 0; padding: 10px 12px; border-radius: 8px; background: var(--good-soft); }
 .cbig.bad { background: var(--bad-soft); }
 .cchart { width: 100%; height: auto; display: block; }
+
+.bc-target, .bc-pain, .bc-walkaway { border-color: var(--accent); }

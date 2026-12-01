@@ -1,6 +1,13 @@
 /* Self-check questions for every lesson.
    Format per lesson: [question, [choices], index of the right choice, why]. */
 window.QUIZ = {
+"business/lesson-13.html": [
+ ["What's the right message to someone who isn't a fit?", ["It's too good for you", "It's good, but it's not for you", "Call now, limited offer", "We can do anything"], 1, "About fit, not about being better. “Too good” sounds arrogant."],
+ ["Why does pushing people out need proof?", ["It doesn't", "Without clear proof the product is good, people just leave", "Proof is required by law", "To charge more"], 1, "Public test results, real demos, happy customers: then “not for you” makes the right people want in."],
+ ["What is a gate?", ["A discount", "A clear, honest rule for who it's for", "A secret password", "A fake waiting list"], 1, "It must be true. Fake scarcity is a trick, and people feel it."],
+ ["Which belongs in a combat plan, not the strategy?", ["Niche only", "Give ideas away", "A walk-away point for one specific target", "Everything is marketing"], 2, "Strategy stays stable; a combat plan is one page for one target, with dates and a walk-away point."],
+ ["What do you call a product line when talking to a client?", ["Its internal code name", "Plain words that say how it helps their business", "Its part number", "Whatever sounds most technical"], 1, "If a client has to ask what a word means, it was the wrong word."]
+],
 "business/lesson-12.html": [
  ["What's the one rule behind both ways of meeting people?", ["Always pitch early", "Be genuine: no hidden agenda", "Only meet useful people", "Collect business cards"], 1, "The help, or the ask, is real whether or not business ever comes of it."],
  ["Why does asking a small favour often build trust?", ["People like being in charge", "People who help you tend to like you more (the Ben Franklin effect)", "It's a sales trick", "It doesn't"], 1, "Ask small, thank them, tell them how it went, and return the favour later."],
