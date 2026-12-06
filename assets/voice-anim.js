@@ -51,7 +51,7 @@
     if (!synth) return [];
     var all = synth.getVoices();
     var en = all.filter(function (v) { return /^en/i.test(v.lang); });
-    voices = (en.length ? en : all).sort(function (a, b) { return (b.localService - a.localService) || a.name.localeCompare(b.name); });
+    voices = (en.length ? en : all).sort(window.dgkVoiceSort || function (a, b) { return (b.localService - a.localService) || a.name.localeCompare(b.name); });
     return voices;
   }
   if (synth) { getVoices(); if (synth.addEventListener) synth.addEventListener('voiceschanged', getVoices); }
@@ -211,7 +211,7 @@
       var words = lines[n].split(/\s+/).length, minMs = 3000;
       if (synth && getVoices().length) {
         synth.cancel();
-        var u = new SpeechSynthesisUtterance(lines[n]), v = pickVoice();
+        var u = new SpeechSynthesisUtterance((window.dgkSay ? window.dgkSay(lines[n]) : lines[n])), v = pickVoice();
         if (v) { u.voice = v; u.lang = v.lang; }
         u.rate = rate;
         var t0 = Date.now();

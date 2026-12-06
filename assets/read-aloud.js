@@ -158,6 +158,7 @@
     if (!voices.length) voices = all;
     voices.sort(function (a, b) {
       if (a.localService !== b.localService) return a.localService ? -1 : 1;
+      if (window.dgkLangRank) { var la = dgkLangRank(a), lb = dgkLangRank(b); if (la !== lb) return la - lb; }
       var ga = GOOD.test(a.name) ? 0 : 1, gb = GOOD.test(b.name) ? 0 : 1;
       if (ga !== gb) return ga - gb;
       return a.lang === b.lang ? a.name.localeCompare(b.name) : a.lang.localeCompare(b.lang);
@@ -218,7 +219,7 @@
     if (!playing) return;
     if (i >= blocks.length) { finish(); return; }
     if (part === 0) { parts = chunks(blocks[i].text); mark(true); }
-    var u = new SpeechSynthesisUtterance(parts[part]);
+    var u = new SpeechSynthesisUtterance((window.dgkSay ? window.dgkSay(parts[part]) : parts[part]));
     var v = voices[+selVoice.value];
     if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'en-US'; }
     u.rate = parseFloat(selRate.value) || 1;
