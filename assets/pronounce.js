@@ -63,6 +63,8 @@
     }
     return (rank(a) - rank(b)) || a.name.localeCompare(b.name);
   };
+  // Suggested voices (Edge): used when the person hasn't picked one yet
+  window.dgkPreferred = function (v) { return /Microsoft (Clara|Jenny)/i.test(v.name); };
   window.dgkLangRank = function (v) {
     var want = (navigator.language || 'en-US').toLowerCase(), l = (v.lang || '').toLowerCase().replace('_', '-');
     return l === want ? 0 : (l === 'en-ca' || l === 'en-us') ? 1 : 2;

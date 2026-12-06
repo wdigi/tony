@@ -58,6 +58,7 @@
   function pickVoice() {
     var want = load('voice', '');
     for (var i = 0; i < voices.length; i++) if (voices[i].name === want) return voices[i];
+    if (window.dgkPreferred) for (var j = 0; j < voices.length; j++) if (window.dgkPreferred(voices[j])) return voices[j];
     return voices[0];
   }
 

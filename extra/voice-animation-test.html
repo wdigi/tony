@@ -99,6 +99,7 @@
 <label class="v">Voice <select id="voice"><option>Loading…</option></select></label>
 </div>
 </div>
+<p class="note">Suggested voice: <strong>Microsoft Clara</strong> or <strong>Jenny Online</strong> on the <strong>Edge</strong> browser.</p>
 <p class="note">How it is built: one drawing in SVG, animated with CSS, and a voice from your own browser (the same one read-aloud uses). There are no video or sound files, so the whole page is only a few kilobytes and works on a slow connection. The script waits for each sentence to finish before moving the drawing on, so the picture always matches the words, at any speed. If your device has no voice, the captions still play.</p>
 <div class="pager"><a href="../lessons.html">← Lessons</a></div>
 </div></main>
@@ -146,6 +147,7 @@
       return '<option value="' + i + '">' + v.name.replace(/</g, '') + ' · ' + (v.localService ? 'on device' : 'online') + '</option>';
     }).join('');
     var w = load('voice', ''), k = voices.findIndex(function (v) { return v.name === w; });
+    if (k < 0 && window.dgkPreferred) k = voices.findIndex(window.dgkPreferred);
     voiceS.value = String(k >= 0 ? k : 0);
   }
   if (synth) { fillVoices(); synth.addEventListener && synth.addEventListener('voiceschanged', fillVoices); }

@@ -27,6 +27,8 @@
     '.ra-bar label{color:var(--muted);font-size:14px;display:flex;align-items:center;gap:4px}' +
     '.ra-voice{flex:1 1 180px;min-width:0}.ra-voice select{width:100%}' +
     '.ra-status{flex-basis:100%;color:var(--muted);font-size:13px}' +
+    '.ra-tip{flex-basis:100%;color:var(--muted);font-size:13px;margin:0}.ra-tip strong{color:var(--ink);font-weight:600}' +
+    '.ra-bar.float .ra-tip{display:none}' +
     '.ra-status:empty{display:none}' +
     '.ra-on{background:var(--accent-soft);outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;' +
     'transition:background .2s}' +
@@ -128,7 +130,8 @@
     ['0.8', '0.9', '1', '1.1', '1.25', '1.5'].map(function (r) { return '<option value="' + r + '">' + r + '×</option>'; }).join('') +
     '</select></label>' +
     '<label class="ra-voice">Voice <select class="ra-voices"><option>Loading…</option></select></label>' +
-    '<div class="ra-status" aria-live="polite"></div>';
+    '<div class="ra-status" aria-live="polite"></div>' +
+    '<p class="ra-tip">Suggested voice: <strong>Microsoft Clara</strong> or <strong>Jenny Online</strong> on the <strong>Edge</strong> browser</p>';
 
   var anchor = main.querySelector('.lead') || main.querySelector('h1');
   var spacer = document.createElement('div');
@@ -175,6 +178,7 @@
       (groups.online ? '<optgroup label="Online (text sent to Google or Microsoft)">' + groups.online + '</optgroup>' : '');
     var want = load('voice', '');
     var idx = voices.findIndex(function (v) { return v.name === want; });
+    if (idx < 0 && window.dgkPreferred) idx = voices.findIndex(window.dgkPreferred);
     selVoice.value = String(idx >= 0 ? idx : 0);
     if (status.dataset.novoice) { status.textContent = ''; delete status.dataset.novoice; }
   }
