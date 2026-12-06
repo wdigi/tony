@@ -14,7 +14,10 @@
   var css = '' +
     '.ra-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0;padding:10px 12px;' +
     'border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:15px}' +
-    '.ra-bar.playing{position:sticky;bottom:10px;z-index:20;border-color:var(--accent);box-shadow:0 6px 24px rgba(0,0,0,.18)}' +
+    '.ra-bar.float{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(788px,calc(100% - 24px));' +
+    'margin:0;z-index:50;border-color:var(--accent);box-shadow:0 6px 24px rgba(0,0,0,.22)}' +
+    'body.ra-float{padding-bottom:var(--ra-h,90px)}' +
+    '.ra-spacer{display:none}body.ra-float .ra-spacer{display:block}' +
     '.ra-bar button{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;' +
     'padding:6px 12px;cursor:pointer;min-height:36px}' +
     '.ra-bar button:hover{border-color:var(--accent)}' +
@@ -128,7 +131,10 @@
     '<div class="ra-status" aria-live="polite"></div>';
 
   var anchor = main.querySelector('.lead') || main.querySelector('h1');
+  var spacer = document.createElement('div');
+  spacer.className = 'ra-spacer';
   if (anchor) anchor.after(bar); else main.prepend(bar);
+  bar.after(spacer);
 
   var $ = function (s) { return bar.querySelector(s); };
   var btnMain = $('.ra-main'), btnPrev = $('.ra-prev'), btnNext = $('.ra-next'), btnStop = $('.ra-stop');
@@ -151,14 +157,21 @@
     voices = all.filter(function (v) { return /^en/i.test(v.lang); });
     if (!voices.length) voices = all;
     voices.sort(function (a, b) {
+      if (a.localService !== b.localService) return a.localService ? -1 : 1;
       var ga = GOOD.test(a.name) ? 0 : 1, gb = GOOD.test(b.name) ? 0 : 1;
       if (ga !== gb) return ga - gb;
       return a.lang === b.lang ? a.name.localeCompare(b.name) : a.lang.localeCompare(b.lang);
     });
     if (!voices.length) { selVoice.innerHTML = '<option>No voices yet</option>'; return; }
-    selVoice.innerHTML = voices.map(function (v, i) {
-      return '<option value="' + i + '">' + v.name.replace(/</g, '') + ' (' + v.lang + ')</option>';
-    }).join('');
+    var groups = { local: '', online: '' };
+    voices.forEach(function (v, i) {
+      var tag = v.localService ? 'on device' : 'online';
+      groups[v.localService ? 'local' : 'online'] +=
+        '<option value="' + i + '">' + v.name.replace(/</g, '') + ' (' + v.lang + ') · ' + tag + '</option>';
+    });
+    selVoice.innerHTML =
+      (groups.local ? '<optgroup label="On this device (works offline)">' + groups.local + '</optgroup>' : '') +
+      (groups.online ? '<optgroup label="Online (text sent to Google or Microsoft)">' + groups.online + '</optgroup>' : '');
     var want = load('voice', '');
     var idx = voices.findIndex(function (v) { return v.name === want; });
     selVoice.value = String(idx >= 0 ? idx : 0);
@@ -174,7 +187,7 @@
   }, 2000);
 
   // ---------- playback ----------
-  var blocks = null, i = 0, part = 0, parts = [], playing = false, token = 0;
+  var blocks = null, i = 0, part = 0, parts = [], playing = false, active = false, token = 0;
 
   function mark(on) {
     var cur = main.querySelector('.ra-on');
@@ -183,7 +196,7 @@
     var el = blocks[i].el;
     el.classList.add('ra-on');
     var r = el.getBoundingClientRect();
-    if (r.top < 70 || r.bottom > window.innerHeight - 120) {
+    if (r.top < 70 || r.bottom > window.innerHeight - bar.offsetHeight - 40) {
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }
@@ -192,6 +205,13 @@
     btnMain.textContent = playing ? '⏸ Pause' : (blocks && i > 0 ? '▶ Resume' : '▶ Read aloud');
     btnMain.setAttribute('aria-label', playing ? 'Pause' : 'Read aloud');
     bar.classList.toggle('playing', playing);
+    if (active && !bar.classList.contains('float')) {
+      spacer.style.height = bar.offsetHeight + 'px';
+      spacer.style.margin = '16px 0';
+    }
+    bar.classList.toggle('float', active);
+    document.body.classList.toggle('ra-float', active);
+    if (active) document.body.style.setProperty('--ra-h', (bar.offsetHeight + 30) + 'px');
   }
 
   function speakPart() {
@@ -222,14 +242,14 @@
     if (!blocks) blocks = collect();
     if (!blocks.length) return;
     document.body.classList.add('ra-active');
-    playing = true; setUI();
+    playing = true; active = true; setUI();
     synth.cancel();
     speakPart();
   }
   // Pause = stop and remember the place (pause/resume is unreliable in Chrome)
   function pause() { playing = false; token++; synth.cancel(); part = 0; setUI(); }
-  function finish() { playing = false; token++; synth.cancel(); i = 0; part = 0; mark(false); setUI(); status.textContent = 'Finished.'; }
-  function stop() { playing = false; token++; synth.cancel(); i = 0; part = 0; mark(false); document.body.classList.remove('ra-active'); setUI(); status.textContent = ''; }
+  function finish() { playing = false; active = false; token++; synth.cancel(); i = 0; part = 0; mark(false); setUI(); status.textContent = 'Finished.'; }
+  function stop() { playing = false; active = false; token++; synth.cancel(); i = 0; part = 0; mark(false); document.body.classList.remove('ra-active'); setUI(); status.textContent = ''; }
   function jump(n) {
     if (!blocks) blocks = collect();
     i = Math.max(0, Math.min(blocks.length - 1, n)); part = 0;
