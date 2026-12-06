@@ -37,6 +37,25 @@
 <main><div class="wrap">
 <p style="color:var(--muted);margin:0">Physical AI Systems · Lesson 6</p><h1>Actuators: how numbers move the real world</h1>
 <p class="lead">Lesson 5 brought the world <em>into</em> the computer. This lesson sends it back <em>out</em>: lighting an LED, turning a motor, moving an arm. The parts that do this are called <strong>actuators</strong>, and the trick that controls most of them is called <strong>PWM</strong>. Move the sliders and watch.</p>
+
+<figure class="va" id="va6">
+<style>#va6 .w{fill:none;stroke:var(--accent);stroke-width:2.5;opacity:0;transition:opacity .3s}#va6 .n2 .w25,#va6 .n3 .w50,#va6 .n4 .w90,#va6 .n5 .w90{opacity:1}#va6 .flat{opacity:1;transition:opacity .3s}#va6 .r2 .flat{opacity:0}#va6 .pc{opacity:0}#va6 .n2 .p25,#va6 .n3 .p50,#va6 .n4 .p90{opacity:1}#va6 .glow{fill:#f5b301;opacity:.08;transition:opacity .6s}#va6 .n2 .glow{opacity:.3}#va6 .n3 .glow{opacity:.6}#va6 .n4 .glow,#va6 .n5 .glow{opacity:1}#va6 .drv{opacity:0;transition:opacity .5s}#va6 .r5 .drv{opacity:1}@media (prefers-reduced-motion:no-preference){#va6 .n5 .spoke{animation:va-spin 1s linear infinite;transform-origin:520px 214px}#va6 .n1 .flat{animation:va-blink 1.2s 3}}</style>
+<svg viewBox="0 0 760 250" role="img" aria-label="PWM waves at 25, 50 and 90 percent dimming an LED, then a pin, driver and motor"><text class="q" x="40" y="62" font-size="12">pin output</text>
+<path class="wire flat" d="M40 150H460"/>
+<path class="w w25" d="M40 150 V80 H61 V150 H124 V80 H145 V150 H208 V80 H229 V150 H292 V80 H313 V150 H376 V80 H397 V150 H460"/><path class="w w50" d="M40 150 V80 H82 V150 H124 V80 H166 V150 H208 V80 H250 V150 H292 V80 H334 V150 H376 V80 H418 V150 H460"/><path class="w w90" d="M40 150 V80 H116 V150 H124 V80 H200 V150 H208 V80 H284 V150 H292 V80 H368 V150 H376 V80 H452 V150 H460"/>
+<text class="q" x="470" y="84" font-size="11">on</text><text class="q" x="470" y="154" font-size="11">off</text>
+<text class="pc p25" x="250" y="178" font-size="14" font-weight="600" text-anchor="middle">on 25% of the time</text>
+<text class="pc p50" x="250" y="178" font-size="14" font-weight="600" text-anchor="middle">on 50% of the time</text>
+<text class="pc p90" x="250" y="178" font-size="14" font-weight="600" text-anchor="middle">on 90% of the time</text>
+<circle class="glow" cx="620" cy="115" r="44"/><circle cx="620" cy="115" r="26" fill="none" stroke="var(--muted)" stroke-width="2"/>
+<text class="q" x="620" y="178" font-size="12" text-anchor="middle">LED</text>
+<g class="drv"><rect class="bx" x="40" y="194" width="110" height="40" rx="8"/><text x="95" y="219" font-size="13" text-anchor="middle">pin (weak)</text>
+<path class="wire" d="M150 214H230"/><rect class="bx" x="230" y="194" width="140" height="40" rx="8"/><text x="300" y="219" font-size="13" text-anchor="middle">driver (strong)</text>
+<path class="wire" d="M370 214H496"/><circle class="bx" cx="520" cy="214" r="22"/><path class="spoke" d="M520 196V232M502 214H538" stroke="var(--accent)" stroke-width="3"/>
+<text class="q" x="556" y="219" font-size="12">motor</text></g></svg>
+<script type="application/json" class="va-lines">["A microcontroller pin can only be on or off. So how can it dim an LED?", "It switches on and off very fast. On a quarter of the time, the LED looks dim.", "On half the time, medium brightness.", "On almost all the time, bright. This trick is called PWM, pulse width modulation.", "Motors use PWM too. But a pin is weak. It only gives the order, and a driver does the heavy lifting."]</script>
+</figure>
+
 <div class="card"><p style="margin:0"><strong>Self-paced, so go easy on yourself.</strong> Play with every slider; you can't break anything. If something stays confusing, write it on the board below. Your coach goes through more examples with you in the live session.</p></div>
 <p class="reminder"><span class="r-icon" aria-hidden="true">📝</span><a href="#how-did-it-feel">Update progress on the message board below ↓</a></p>
 
@@ -227,5 +246,6 @@ void loop() {
 <script src="../assets/account.js" defer></script>
 <script src="../assets/progress.js" defer></script>
 <script src="../assets/read-aloud.js" defer></script>
+<script src="../assets/voice-anim.js" defer></script>
 </body>
 </html>

@@ -15,6 +15,24 @@
 <main><div class="wrap">
 <p style="color:var(--muted);margin:0">Physical AI Systems · Lesson 1</p><h1>The real “language” computers use</h1>
 <p class="lead">Every computer, every Raspberry Pi, every LED controller and every AI (Claude included) comes down to the same simple thing: tiny switches that are either on or off. This lesson shows how electricity becomes 0s and 1s, and how 0s and 1s become the things a Physical AI system senses and does.</p>
+
+<figure class="va" id="va1">
+<style>#va1 .s2,#va1 .s3,#va1 .s4{opacity:.15;transition:opacity .5s}#va1 .r2 .s2,#va1 .r3 .s3,#va1 .r4 .s4{opacity:1}#va1 .n1 .key,#va1 .n2 .s2 .bx{stroke:var(--accent);stroke-width:3}#va1 .wv{stroke:var(--muted);stroke-width:3;fill:none;stroke-linejoin:round}#va1 .r4 .wv{stroke:var(--accent)}@media (prefers-reduced-motion:no-preference){#va1 .n1 .key{animation:va-glow .5s 2}#va1 .n3 .s3 tspan{animation:va-fade .3s both}#va1 .n4 .wv{stroke-dasharray:420;animation:va-draw 3s linear both;--len:420}#va1 .n5 .wv{animation:va-blink 1s 3}}</style>
+<svg viewBox="0 0 760 210" role="img" aria-label="The letter A becomes 65, then binary, then high and low voltage"><rect class="bx key" x="30" y="60" width="90" height="90" rx="12"/><text x="75" y="120" font-size="44" font-weight="700" text-anchor="middle">A</text>
+<text class="q" x="75" y="176" font-size="12" text-anchor="middle">a key you press</text>
+<path class="wire" d="M120 105H158"/>
+<g class="s2"><rect class="bx" x="160" y="75" width="90" height="60" rx="8"/><text class="mono" x="205" y="114" font-size="26" text-anchor="middle">65</text>
+<text class="q" x="205" y="176" font-size="12" text-anchor="middle">its number</text></g>
+<path class="wire" d="M250 105H285"/>
+<g class="s3"><text class="mono" x="390" y="113" font-size="19" text-anchor="middle"><tspan style="animation-delay:0.00s">0 </tspan><tspan style="animation-delay:0.30s">1 </tspan><tspan style="animation-delay:0.60s">0 </tspan><tspan style="animation-delay:0.90s">0 </tspan><tspan style="animation-delay:1.20s">0 </tspan><tspan style="animation-delay:1.50s">0 </tspan><tspan style="animation-delay:1.80s">0 </tspan><tspan style="animation-delay:2.10s">1 </tspan></text>
+<text class="q" x="390" y="176" font-size="12" text-anchor="middle">binary: 8 switches</text></g>
+<path class="wire" d="M500 105H522"/>
+<g class="s4"><path class="wv" d="M530 150 H556 V95 H582 V150 H608 H634 H660 H686 H712 V95 H738"/>
+<text class="q" x="634" y="78" font-size="11" text-anchor="middle">high = 1</text><text class="q" x="634" y="168" font-size="11" text-anchor="middle">low = 0</text>
+<text class="q" x="634" y="190" font-size="12" text-anchor="middle">voltage on a wire</text></g></svg>
+<script type="application/json" class="va-lines">["You press the letter A on a keyboard.", "The computer looks up the number for A. It is sixty-five.", "Sixty-five in binary is zero, one, zero, zero, zero, zero, zero, one. Eight switches.", "Each one becomes a high voltage on a wire, and each zero a low voltage.", "That is the real language of every computer: high and low, millions of times a second. Everything else is built on top."]</script>
+</figure>
+
 <div class="card"><p style="margin:0"><strong>Self-paced, so go easy on yourself.</strong> New ideas can feel strange at first, and it's normal to find it confusing the first time. Read it at your own pace, try the hands-on, and write what's unclear on the board below. Your coach goes through more examples with you in the live session.</p></div>
 <p class="reminder"><span class="r-icon" aria-hidden="true">📝</span><a href="#how-did-it-feel">Update progress on the message board below ↓</a></p>
 
@@ -127,5 +145,6 @@ printf '%d\n' "'A"       # shows 65</code></pre>
 <script src="../assets/account.js" defer></script>
 <script src="../assets/progress.js" defer></script>
 <script src="../assets/read-aloud.js" defer></script>
+<script src="../assets/voice-anim.js" defer></script>
 </body>
 </html>

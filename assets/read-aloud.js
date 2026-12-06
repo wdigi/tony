@@ -38,7 +38,7 @@
   document.head.appendChild(st);
 
   // ---------- collect what to read ----------
-  var SKIP = '.prog,.prog-status,.board,.sim,.speech,.calc,.bcanvas,.sliders,.gate-demo,.demo,.router-sim,.chips,.bars,form,button,select,textarea,.reminder,.pager,pre,code,script,style,.quiz,[data-quiz],.ra-bar,details:not([open])>*:not(summary),[aria-hidden="true"]';
+  var SKIP = '.va,.prog,.prog-status,.board,.sim,.speech,.calc,.bcanvas,.sliders,.gate-demo,.demo,.router-sim,.chips,.bars,form,button,select,textarea,.reminder,.pager,pre,code,script,style,.quiz,[data-quiz],.ra-bar,details:not([open])>*:not(summary),[aria-hidden="true"]';
   var PICK = 'h1,h2,h3,h4,p,li,tr,figure,summary,blockquote';
 
   function clean(t) {
@@ -243,6 +243,7 @@
     if (!blocks.length) return;
     document.body.classList.add('ra-active');
     playing = true; active = true; setUI();
+    document.dispatchEvent(new CustomEvent('speech-takeover', { detail: 'read-aloud' }));
     synth.cancel();
     speakPart();
   }
@@ -274,5 +275,7 @@
     if (!playing) { i = n; part = 0; start(); } else jump(n);
   });
 
+  // a voice-over animation started: pause here (it keeps the bar in place to resume)
+  document.addEventListener('speech-takeover', function (e) { if (e.detail !== 'read-aloud' && playing) pause(); });
   window.addEventListener('pagehide', function () { synth.cancel(); });
 })();

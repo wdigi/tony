@@ -15,6 +15,17 @@
 <main><div class="wrap">
 <p style="color:var(--muted);margin:0">Physical AI Systems · Lesson 2</p><h1>Binary, hex and programming languages</h1>
 <p class="lead">In Lesson 1 you saw that, at the bottom, a computer is billions of switches going high and low. This lesson climbs the ladder from those switches up to the languages people actually write in, and shows you the two number systems, binary and hex, that you'll meet every day in DiGiKits support work.</p>
+
+<figure class="va" id="va2">
+<style>#va2 .g2,#va2 .g3,#va2 .g4,#va2 .side{opacity:.15;transition:opacity .5s}#va2 .r2 .g2,#va2 .r3 .g3,#va2 .r4 .g4,#va2 .r5 .side{opacity:1}#va2 .n1 .g1 .bx,#va2 .n2 .g2 .bx,#va2 .n3 .g3 .bx,#va2 .n4 .g4 .bx{stroke:var(--accent);stroke-width:3}@media (prefers-reduced-motion:no-preference){#va2 .n1 .g1 .mono,#va2 .n2 .g2 .mono,#va2 .n3 .g3 .mono,#va2 .n4 .g4 .mono{animation:va-fade 1s both}#va2 .n5 .g1 .bx{animation:va-glow 1s 3}}</style>
+<svg viewBox="0 0 760 268" role="img" aria-label="A ladder from binary to hex to assembly to Python"><defs><marker id="va2m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs><g class="g1"><rect class="bx" x="150" y="210" width="520" height="40" rx="8"/><text x="172" y="236" font-size="15" font-weight="600">Binary</text><text class="mono" x="648" y="236" font-size="17" text-anchor="end">0100 1100</text></g><g class="g2"><rect class="bx" x="150" y="160" width="520" height="40" rx="8"/><text x="172" y="186" font-size="15" font-weight="600">Hex</text><text class="mono" x="648" y="186" font-size="17" text-anchor="end">4C</text></g><g class="g3"><rect class="bx" x="150" y="110" width="520" height="40" rx="8"/><text x="172" y="136" font-size="15" font-weight="600">Assembly</text><text class="mono" x="648" y="136" font-size="17" text-anchor="end">MOV R0, #1</text></g><g class="g4"><rect class="bx" x="150" y="60" width="520" height="40" rx="8"/><text x="172" y="86" font-size="15" font-weight="600">Python</text><text class="mono" x="648" y="86" font-size="17" text-anchor="end">led.on()</text></g>
+<g class="side"><path d="M95 245V60" stroke="var(--accent)" stroke-width="2" marker-end="url(#va2m)"/>
+<text x="95" y="40" font-size="12" text-anchor="middle" style="fill:var(--accent)">for people</text>
+<text class="q" x="95" y="262" font-size="12" text-anchor="middle">for the machine</text>
+<text class="q" x="700" y="145" font-size="12" text-anchor="middle">all mean</text><text class="q" x="700" y="161" font-size="12" text-anchor="middle">"LED on"</text></g></svg>
+<script type="application/json" class="va-lines">["At the bottom, a computer only understands switches: high and low, one and zero. This is binary.", "Long rows of ones and zeros are hard for people to read. So we group them in fours, and write each group as one hex digit. Four C means the same as zero one zero zero, one one zero zero.", "One rung up, assembly gives each machine instruction a short name, like MOV, for move.", "At the top, a language like Python lets us write the whole idea in one line: LED on.", "Every rung was made by people, for people. At the bottom, it is still just switches."]</script>
+</figure>
+
 <div class="card"><p style="margin:0"><strong>Self-paced, so go easy on yourself.</strong> This is a lot of new ideas at once, and it's normal to find it confusing the first time. Read it at your own pace, try the hands-on, and write what's unclear on the board below. Your coach goes through more examples with you in the live session.</p></div>
 <p class="reminder"><span class="r-icon" aria-hidden="true">📝</span><a href="#how-did-it-feel">Update progress on the message board below ↓</a></p>
 
@@ -153,5 +164,6 @@
 <script src="../assets/account.js" defer></script>
 <script src="../assets/progress.js" defer></script>
 <script src="../assets/read-aloud.js" defer></script>
+<script src="../assets/voice-anim.js" defer></script>
 </body>
 </html>
