@@ -1,9 +1,9 @@
-/* Read aloud for lesson pages (test version, on Phase 1 Day 1 only for now).
+/* Read aloud for lesson pages (on every lesson page).
    Uses the browser's own speech engine (Web Speech API): free, no server.
    Add to a page with: <script src="../assets/read-aloud.js" defer></script>
    Reads headings, paragraphs, list items, table rows, drawing captions and
    the questions in "More cases" (answers stay hidden until opened).
-   Skips code, quizzes, reminders, the pager and the message board. */
+   Skips code, quizzes, practice widgets, reminders, the pager and the message board. */
 (function () {
   'use strict';
   var synth = window.speechSynthesis;
@@ -38,7 +38,7 @@
   document.head.appendChild(st);
 
   // ---------- collect what to read ----------
-  var SKIP = '.prog,.prog-status,.board,.reminder,.pager,pre,code,script,style,.quiz,[data-quiz],.ra-bar,details:not([open])>*:not(summary),[aria-hidden="true"]';
+  var SKIP = '.prog,.prog-status,.board,.sim,.speech,.calc,.bcanvas,.sliders,.gate-demo,.demo,.router-sim,.chips,.bars,form,button,select,textarea,.reminder,.pager,pre,code,script,style,.quiz,[data-quiz],.ra-bar,details:not([open])>*:not(summary),[aria-hidden="true"]';
   var PICK = 'h1,h2,h3,h4,p,li,tr,figure,summary,blockquote';
 
   function clean(t) {
