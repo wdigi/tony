@@ -16,6 +16,10 @@
 <p style="color:var(--muted);margin:0">Phase 2 · Day 2</p><h1>Scheduled jobs</h1>
 <p class="lead">Make the Pi run checks on its own, on a schedule, and keep a log.</p>
 <p class="reminder"><span class="r-icon" aria-hidden="true">📝</span><a href="#how-did-it-feel">Update progress on the message board below ↓</a></p>
+<figure class="va">
+<script type="application/json" class="va-spec">{"t": "cycle", "items": [["The clock ticks", "every 5 minutes"], ["Run the check", "is it healthy?"], ["Write the log", "time + result"], ["Keep it small", "old logs rotate out"]], "tag": "The Pi checks itself", "lines": ["A scheduled job runs on a clock. Every five minutes, every night, every Monday.", "When the time comes, the Pi runs your check. Is the service up? Is the disk full?", "It writes the result in a log, with the time.", "And old logs are cleaned up, so they never fill the card.", "The Pi checks itself, even when nobody is watching."]}</script>
+</figure>
+
 <h2 id="why-it-matters">Why it matters</h2>
 <p>Machines in a showroom or the lab run for weeks. Scheduled checks catch problems before a customer does.</p>
 <h2 id="practice">Practice</h2>
@@ -115,5 +119,6 @@ timedatectl                                 # the Pi's clock and time zone</code
 <script src="../assets/account.js" defer></script>
 <script src="../assets/progress.js" defer></script>
 <script src="../assets/read-aloud.js" defer></script>
+<script src="../assets/voice-anim.js" defer></script>
 </body>
 </html>

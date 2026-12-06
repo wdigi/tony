@@ -16,6 +16,10 @@
 <p style="color:var(--muted);margin:0">Phase 2 · Day 9</p><h1>Docker, part 2: Compose</h1>
 <p class="lead">Describe a whole app in one file and start it with one command.</p>
 <p class="reminder"><span class="r-icon" aria-hidden="true">📝</span><a href="#how-did-it-feel">Update progress on the message board below ↓</a></p>
+<figure class="va">
+<script type="application/json" class="va-spec">{"t": "hub", "items": [["compose.yaml", "the whole app, one file"], ["Web app", "a container"], ["Database", "a container"], ["Settings", ".env, never in Git"], ["One command", "docker compose up"]], "tag": "One file, one command", "lines": ["Docker Compose describes a whole app in one file.", "It lists each part. The web app is one container.", "The database is another.", "Settings and secrets live in a separate dot env file that never goes into Git.", "Then one command starts everything, in the right order.", "One file, one command. Easy to start, easy to update, easy to roll back."]}</script>
+</figure>
+
 <h2 id="why-it-matters">Why it matters</h2>
 <p>Real systems are several containers (web page, database, a worker). Compose keeps them together and restarts them after a reboot.</p>
 <h2 id="practice">Practice</h2>
@@ -123,5 +127,6 @@ services:
 <script src="../assets/account.js" defer></script>
 <script src="../assets/progress.js" defer></script>
 <script src="../assets/read-aloud.js" defer></script>
+<script src="../assets/voice-anim.js" defer></script>
 </body>
 </html>
