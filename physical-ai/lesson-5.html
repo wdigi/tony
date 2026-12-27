@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Physical AI Systems · Lesson 5 · DiGiKits Support Training</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.demo{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px;margin:18px 0}
+.demo .d-title{font-weight:600;margin-bottom:6px}
+.demo svg{width:100%;height:auto;display:block}
+.demo .ctl{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.demo .ctl label{min-width:170px;font-size:14px}
+.demo .ctl input[type=range]{flex:1;min-width:160px;accent-color:var(--accent)}
+.demo .ctl output{min-width:90px;font-weight:600;font-size:14px;text-align:right}
+.demo .readout{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+@media (max-width:560px){.demo .readout{grid-template-columns:repeat(2,1fr)}}
+.demo .rd{border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center}
+.demo .rd span{display:block;font-size:12.5px;color:var(--muted)}
+.demo .rd strong{font-size:16px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.demo .say{margin:8px 0 0;color:var(--muted);font-size:14px}
+.demo .wave{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:4 4}
+.demo .stairs{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round}
+.demo .dot{fill:var(--accent)}
+.demo .grid{stroke:var(--line);stroke-width:1}
+.demo .pulse{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion: reduce){.demo .pulse{animation:none}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="../index.html">DiGiKits Support Training</a>
+<nav><a href="../index.html">Plan</a><a href="../lessons.html">Lessons</a><a href="../coop.html">Co-op</a><a href="../kit.html">Kit</a><a href="../tools.html">Tools</a><a href="../board.html">Board</a><a href="../search.html">Search</a></nav>
+</div></header>
+<main><div class="wrap">
+<p style="color:var(--muted);margin:0">Physical AI Systems · Lesson 5</p><h1>Sensors and the ADC: how the real world becomes numbers</h1>
+<p class="lead">A Physical AI system starts by <strong>sensing</strong>: how warm is it, how bright, how far, how fast? The world gives smooth, analog answers. The computer only understands numbers made of bits. The part that crosses that border is the <strong>analog-to-digital converter</strong>, or <strong>ADC</strong>. Move the sliders and watch it work.</p>
+
+<figure class="va" id="va5">
+<style>#va5 .cv{fill:none;stroke:var(--muted);stroke-width:2.5}#va5 .cv,#va5 .sm,#va5 .num{opacity:0;transition:opacity .4s}#va5 .r2 .cv,#va5 .r3 .sm,#va5 .r4 .num{opacity:1}#va5 path.sm{stroke:var(--accent);stroke-width:2}#va5 .dot{fill:var(--accent)}#va5 .num{fill:var(--accent)!important}#va5 .lvl{transition:transform 1s}#va5 .n1 .th{stroke:var(--accent);stroke-width:3}@media (prefers-reduced-motion:no-preference){#va5 .n1 .lvl{animation:va5rise 2s ease-in-out 2 alternate}#va5 .n2 .cv{stroke-dasharray:700;--len:700;animation:va-draw 3s linear both}#va5 .n3 .sm,#va5 .n4 .num{animation:va-fade .3s both}}@keyframes va5rise{from{transform:translateY(40px)}to{transform:translateY(0)}}</style>
+<svg viewBox="0 0 760 248" role="img" aria-label="A temperature sensor voltage sampled by an ADC into numbers"><rect class="bx th" x="40" y="40" width="30" height="140" rx="15"/>
+<clipPath id="va5c"><rect x="41" y="41" width="28" height="160" rx="14"/></clipPath>
+<g clip-path="url(#va5c)"><rect class="hot lvl" x="45" y="90" width="20" height="110"/></g><circle class="hot" cx="55" cy="195" r="18"/>
+<text class="q" x="55" y="240" font-size="12" text-anchor="middle">sensor</text>
+<path class="wire" d="M120 30V200H740"/>
+<text class="q" x="128" y="28" font-size="12">voltage</text><text class="q" x="738" y="192" font-size="12" text-anchor="end">time</text>
+<path class="cv" d="M130 120.0 L135 117.7 L140 115.3 L145 113.0 L150 110.6 L155 108.3 L160 105.9 L165 103.6 L170 101.3 L175 98.9 L180 96.6 L185 94.3 L190 92.1 L195 89.8 L200 87.6 L205 85.5 L210 83.3 L215 81.3 L220 79.3 L225 77.4 L230 75.6 L235 74.0 L240 72.4 L245 71.0 L250 69.7 L255 68.6 L260 67.6 L265 66.8 L270 66.3 L275 65.9 L280 65.8 L285 65.9 L290 66.2 L295 66.8 L300 67.6 L305 68.7 L310 70.1 L315 71.7 L320 73.5 L325 75.7 L330 78.0 L335 80.7 L340 83.5 L345 86.6 L350 89.9 L355 93.4 L360 97.1 L365 101.0 L370 105.0 L375 109.1 L380 113.3 L385 117.7 L390 122.1 L395 126.5 L400 130.9 L405 135.3 L410 139.6 L415 143.9 L420 148.1 L425 152.2 L430 156.1 L435 159.8 L440 163.3 L445 166.7 L450 169.7 L455 172.6 L460 175.1 L465 177.4 L470 179.3 L475 181.0 L480 182.3 L485 183.3 L490 183.9 L495 184.2 L500 184.2 L505 183.9 L510 183.2 L515 182.2 L520 180.9 L525 179.3 L530 177.4 L535 175.3 L540 172.9 L545 170.2 L550 167.4 L555 164.3 L560 161.1 L565 157.7 L570 154.2 L575 150.6 L580 146.9 L585 143.1 L590 139.3 L595 135.5 L600 131.7 L605 127.9 L610 124.2 L615 120.5 L620 117.0 L625 113.5 L630 110.1 L635 106.8 L640 103.7 L645 100.7 L650 97.8 L655 95.2 L660 92.7 L665 90.3 L670 88.1 L675 86.1 L680 84.3 L685 82.6 L690 81.1 L695 79.8 L700 78.6 L705 77.6 L710 76.7 L715 76.0 L720 75.4 L725 75.0 L730 74.6"/><path class="sm" d="M160 200V105.9" style="animation-delay:0.00s"/><circle class="sm dot" cx="160" cy="105.9" r="4" style="animation-delay:0.00s"/><path class="sm" d="M210 200V83.3" style="animation-delay:0.15s"/><circle class="sm dot" cx="210" cy="83.3" r="4" style="animation-delay:0.15s"/><path class="sm" d="M260 200V67.6" style="animation-delay:0.30s"/><circle class="sm dot" cx="260" cy="67.6" r="4" style="animation-delay:0.30s"/><path class="sm" d="M310 200V70.1" style="animation-delay:0.45s"/><circle class="sm dot" cx="310" cy="70.1" r="4" style="animation-delay:0.45s"/><path class="sm" d="M360 200V97.1" style="animation-delay:0.60s"/><circle class="sm dot" cx="360" cy="97.1" r="4" style="animation-delay:0.60s"/><path class="sm" d="M410 200V139.6" style="animation-delay:0.75s"/><circle class="sm dot" cx="410" cy="139.6" r="4" style="animation-delay:0.75s"/><path class="sm" d="M460 200V175.1" style="animation-delay:0.90s"/><circle class="sm dot" cx="460" cy="175.1" r="4" style="animation-delay:0.90s"/><path class="sm" d="M510 200V183.2" style="animation-delay:1.05s"/><circle class="sm dot" cx="510" cy="183.2" r="4" style="animation-delay:1.05s"/><path class="sm" d="M560 200V161.1" style="animation-delay:1.20s"/><circle class="sm dot" cx="560" cy="161.1" r="4" style="animation-delay:1.20s"/><path class="sm" d="M610 200V124.2" style="animation-delay:1.35s"/><circle class="sm dot" cx="610" cy="124.2" r="4" style="animation-delay:1.35s"/><path class="sm" d="M660 200V92.7" style="animation-delay:1.50s"/><circle class="sm dot" cx="660" cy="92.7" r="4" style="animation-delay:1.50s"/><path class="sm" d="M710 200V76.7" style="animation-delay:1.65s"/><circle class="sm dot" cx="710" cy="76.7" r="4" style="animation-delay:1.65s"/><text class="mono num" x="160" y="222" font-size="11" text-anchor="middle" style="animation-delay:0.00s">2266</text><text class="mono num" x="210" y="222" font-size="11" text-anchor="middle" style="animation-delay:0.15s">2810</text><text class="mono num" x="260" y="222" font-size="11" text-anchor="middle" style="animation-delay:0.30s">3189</text><text class="mono num" x="310" y="222" font-size="11" text-anchor="middle" style="animation-delay:0.45s">3130</text><text class="mono num" x="360" y="222" font-size="11" text-anchor="middle" style="animation-delay:0.60s">2479</text><text class="mono num" x="410" y="222" font-size="11" text-anchor="middle" style="animation-delay:0.75s">1454</text><text class="mono num" x="460" y="222" font-size="11" text-anchor="middle" style="animation-delay:0.90s">599</text><text class="mono num" x="510" y="222" font-size="11" text-anchor="middle" style="animation-delay:1.05s">405</text><text class="mono num" x="560" y="222" font-size="11" text-anchor="middle" style="animation-delay:1.20s">938</text><text class="mono num" x="610" y="222" font-size="11" text-anchor="middle" style="animation-delay:1.35s">1826</text><text class="mono num" x="660" y="222" font-size="11" text-anchor="middle" style="animation-delay:1.50s">2586</text><text class="mono num" x="710" y="222" font-size="11" text-anchor="middle" style="animation-delay:1.65s">2969</text></svg>
+<script type="application/json" class="va-lines">["A sensor turns something real, like temperature, into a voltage. Warmer, higher voltage.", "Over time, that voltage is a smooth wave. It can be any value, not just high or low.", "The ADC measures the voltage again and again, many times a second. Each measurement is called a sample.", "Each sample becomes a number the microcontroller can use. On a twelve-bit ADC, from zero up to four thousand and ninety-five.", "That is how the real world gets into a computer. Measure, sample, number."]</script>
+</figure>
+
+<div class="card"><p style="margin:0"><strong>Self-paced, so go easy on yourself.</strong> Play with every slider; you can't break anything. If something stays confusing, write it on the board below. Your coach goes through more examples with you in the live session.</p></div>
+<p class="reminder"><span class="r-icon" aria-hidden="true">📝</span><a href="#how-did-it-feel">Update progress on the message board below ↓</a></p>
+
+<h2 id="where-we-are">Where this fits in the loop</h2>
+<figure class="fig"><svg class="d" viewBox="0 0 680 110" role="img" aria-label="The Physical AI loop with Sense and Convert highlighted"><defs><marker id="l4a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar"/></marker></defs>
+<rect x="10" y="20" width="118" height="54" rx="8" class="b-v" stroke-width="3"/><text x="69" y="52" font-size="13.5" text-anchor="middle" font-weight="600">1 · Sense</text>
+<rect x="146" y="20" width="118" height="54" rx="8" class="b-w" stroke-width="3"/><text x="205" y="52" font-size="13.5" text-anchor="middle" font-weight="600">2 · ADC</text>
+<rect x="282" y="20" width="118" height="54" rx="8" class="b" opacity=".55"/><text x="341" y="52" font-size="13.5" text-anchor="middle" class="q">3 · Process</text>
+<rect x="418" y="20" width="118" height="54" rx="8" class="b" opacity=".55"/><text x="477" y="52" font-size="13.5" text-anchor="middle" class="q">4 · Convert</text>
+<rect x="554" y="20" width="118" height="54" rx="8" class="b" opacity=".55"/><text x="613" y="52" font-size="13.5" text-anchor="middle" class="q">5 · Act</text>
+<line x1="129" y1="47" x2="143" y2="47" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#l4a)"/><line x1="265" y1="47" x2="279" y2="47" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#l4a)"/><line x1="401" y1="47" x2="415" y2="47" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#l4a)"/><line x1="537" y1="47" x2="551" y2="47" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#l4a)"/>
+<text x="340" y="100" font-size="12.5" text-anchor="middle" class="q">Lesson 1's loop. This lesson zooms in on steps 1 and 2.</text>
+</svg></figure>
+
+<h2 id="sensor-to-number">From a voltage to a number</h2>
+<p>Many sensors turn what they measure into a <strong>voltage</strong>. A light sensor might give 0 V in the dark and 3.3 V in bright sun. The ADC measures that voltage and gives back a whole number. A <strong>12-bit</strong> ADC, like the one in the RP2350 microcontroller, gives numbers from 0 to 4095.</p>
+<div class="demo" id="adc">
+<div class="d-title">Light sensor → 12-bit ADC</div>
+<svg viewBox="0 0 600 150" role="img" aria-label="A sensor voltage meter and the matching ADC number">
+<text x="20" y="22" font-size="12.5" class="q" fill="var(--muted)">Sensor voltage</text>
+<rect x="20" y="32" width="560" height="26" rx="6" fill="var(--chip)" opacity=".18"/>
+<rect id="vBar" x="20" y="32" width="0" height="26" rx="6" fill="var(--violet)" opacity=".75"/>
+<text x="20" y="74" font-size="12" fill="var(--muted)">0 V</text><text x="580" y="74" font-size="12" text-anchor="end" fill="var(--muted)">3.3 V</text>
+<text x="20" y="100" font-size="12.5" fill="var(--muted)">ADC number</text>
+<rect x="20" y="110" width="560" height="26" rx="6" fill="var(--chip)" opacity=".18"/>
+<rect id="nBar" x="20" y="110" width="0" height="26" rx="6" fill="var(--accent)" opacity=".85"/>
+<text x="580" y="100" font-size="12" text-anchor="end" fill="var(--muted)">4095</text>
+</svg>
+<div class="ctl"><label for="light">Brightness (drag me)</label><input id="light" type="range" min="0" max="100" value="50"><output id="lightO">50%</output></div>
+<div class="readout">
+<div class="rd"><span>Voltage</span><strong id="oV">1.65 V</strong></div>
+<div class="rd"><span>ADC number</span><strong id="oN">2048</strong></div>
+<div class="rd"><span>Binary (12 bits)</span><strong id="oB" style="font-size:13px">1000 0000 0000</strong></div>
+<div class="rd"><span>Hex</span><strong id="oH">0x800</strong></div>
+</div>
+<p class="say">ADC number = voltage ÷ 3.3 × 4095. The program never sees the voltage, only this number.</p>
+</div>
+
+<h2 id="sampling">Two choices every ADC makes</h2>
+<p>An ADC can't watch a signal continuously. It takes a <strong>sample</strong> (one measurement) again and again. Two settings decide how good the copy is:</p>
+<ul>
+<li><strong>Sample rate:</strong> how many measurements per second. Too few, and fast changes are missed.</li>
+<li><strong>Resolution (bits):</strong> how many steps it can tell apart. 3 bits give 8 steps; 12 bits give 4096.</li>
+</ul>
+<p>The dashed line is the real signal. The blue staircase is what the computer gets. Make it terrible, then make it good.</p>
+<div class="demo" id="samp">
+<div class="d-title">Sampling explorer</div>
+<svg id="sampSvg" viewBox="0 0 600 220" role="img" aria-label="A smooth signal, its samples, and the stepped digital copy"></svg>
+<div class="ctl"><label for="rate">Samples per window</label><input id="rate" type="range" min="4" max="60" value="12"><output id="rateO">12</output></div>
+<div class="ctl"><label for="bits">Resolution</label><input id="bits" type="range" min="2" max="12" value="3"><output id="bitsO">3 bits</output></div>
+<p class="say" id="sampSay"></p>
+</div>
+<div class="card accent"><p style="margin:0"><strong>Same idea everywhere.</strong> A phone microphone samples sound about 48,000 times per second at 16 bits or more. A thermostat might sample once a second, because room temperature changes slowly. Choosing “fast enough and fine enough, but no more” is an everyday engineering decision.</p></div>
+
+<h2 id="pi-and-adc">Important for support: sensors go to the microcontroller</h2>
+<p>A Raspberry Pi has no ADC at all, and at DiGiKits the Pi never connects to hardware anyway. Every sensor connects to the <strong>microcontroller</strong> inside a controller, which reads it and reports the value over the network. The microcontroller can get an analog reading three ways:</p>
+<figure class="fig"><svg class="d" viewBox="0 0 680 135" role="img" aria-label="Three ways a controller&#x27;s microcontroller reads an analog sensor"><defs><marker id="x7n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar"/></marker><marker id="x7a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-a"/></marker><marker id="x7g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-g"/></marker><marker id="x7r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-r"/></marker><marker id="x7w" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-w"/></marker><marker id="x7v" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-v"/></marker></defs><rect x="20.0" y="14.0" width="202.7" height="95.0" rx="10" class="b-g" /><text x="121.3" y="40.0" font-size="13.5" text-anchor="middle" class="g" font-weight="700">Built-in ADC</text><text x="121.3" y="62.0" font-size="12" text-anchor="middle" class="q">the RP2350 has ADC</text><text x="121.3" y="78.2" font-size="12" text-anchor="middle" class="q">inputs (Pico 2: GP26,</text><text x="121.3" y="94.4" font-size="12" text-anchor="middle" class="q">GP27, GP28)</text><rect x="238.7" y="14.0" width="202.7" height="95.0" rx="10" class="b-a" /><text x="340.0" y="40.0" font-size="13.5" text-anchor="middle" class="a" font-weight="700">ADC chip</text><text x="340.0" y="62.0" font-size="12" text-anchor="middle" class="q">e.g. a 16-bit chip on</text><text x="340.0" y="78.2" font-size="12" text-anchor="middle" class="q">the microcontroller's</text><text x="340.0" y="94.4" font-size="12" text-anchor="middle" class="q">I²C bus (Lesson 7)</text><rect x="457.3" y="14.0" width="202.7" height="95.0" rx="10" class="b-v" /><text x="558.7" y="40.0" font-size="13.5" text-anchor="middle" class="v" font-weight="700">Digital sensor</text><text x="558.7" y="62.0" font-size="12" text-anchor="middle" class="q">has its own ADC inside</text><text x="558.7" y="78.2" font-size="12" text-anchor="middle" class="q">and sends numbers</text><text x="558.7" y="94.4" font-size="12" text-anchor="middle" class="q">over I²C or UART</text></svg><figcaption>Whichever way, the computer only ever sees numbers arriving over the network from the controller.</figcaption></figure>
+<div class="table-scroll"><table>
+<tr><th>What the customer sees</th><th>Likely cause</th><th>First check</th></tr>
+<tr><td>Reading stuck at 0</td><td>Sensor not powered, or signal wire loose</td><td>Power and wiring; measure the voltage with a meter</td></tr>
+<tr><td>Reading stuck at maximum (4095 or 65535)</td><td>Signal wire touching the supply, or the sensor's ground wire missing</td><td>Wiring and ground; measure the signal voltage with a meter</td></tr>
+<tr><td>Reading jumps around a lot</td><td>Signal wire disconnected (a “floating” input), electrical noise, long wires</td><td>Shorter wires, common ground, average several samples</td></tr>
+<tr><td>“No device” on the I²C bus</td><td>Wrong address or wiring (SDA/SCL swapped)</td><td>Run the I²C scan sketch (Lesson 7) on the microcontroller to list addresses</td></tr>
+</table></div>
+<div class="card"><p style="margin:0"><strong>Safety for the hardware:</strong> never connect more than 3.3 V to an ADC or GPIO pin on a Pico or RP2350. A 5 V or 12 V sensor needs a voltage divider or a level shifter first, or the pin (and sometimes the whole chip) is damaged.</p></div>
+
+<h2 id="hands-on">Hands-on</h2>
+<h3 id="calc">1. Do the ADC's job</h3>
+<p>For a 12-bit ADC with a 3.3 V range, work out the number for 0 V, 0.825 V, 1.65 V and 3.3 V. Then check with the slider above. (Hint: they're a quarter apart.)</p>
+<h3 id="break-it">2. Break the copy</h3>
+<p>In the sampling explorer, find the lowest sample rate and the fewest bits where you can still recognise the wave. Post your two numbers on the board below.</p>
+<h3 id="read-sensor">3. Read a real sensor (with your coach or after Phase 2, Day 7)</h3>
+<p>On a Pico 2 with a knob (potentiometer) wired to pin GP26, in C++ with PlatformIO (the same project setup as <a href="../phase-1/day-7.html#pico-example">Phase 1 Day 7</a>):</p>
+<pre><code>#include &lt;Arduino.h&gt;
+
+void setup() {
+  Serial.begin(115200);
+  analogReadResolution(12);          // 0–4095: the Pico's real 12-bit ADC
+}
+
+void loop() {
+  int raw = analogRead(26);          // GP26 is ADC input 0
+  float volts = raw * 3.3 / 4095;
+  Serial.printf("%d %.2f V\n", raw, volts);
+  delay(500);                        // fine here: this sketch does nothing else
+}</code></pre>
+<p>Open the Serial Monitor, turn the knob and watch the numbers follow. Notice the raw numbers stop at 4095: that's the 12 bits from this lesson.</p>
+
+<h2 id="done-when">Done when</h2>
+<ul class="check">
+<li>I can explain what an ADC does in one sentence</li>
+<li>I can work out a 12-bit ADC number from a voltage</li>
+<li>I can explain sample rate and resolution, and what happens when each is too low</li>
+<li>I know sensors connect to the controller's microcontroller, never to the Pi, and the three ways it reads analog sensors</li>
+<li>I know never to put more than 3.3 V on an ADC or GPIO pin</li>
+<li>I posted my “break the copy” numbers on the board</li>
+</ul>
+
+<div class="pager"><a href="lesson-4.html">← Lesson 4: Memory and the CPU</a><a href="lesson-6.html">Lesson 6: Actuators →</a></div>
+<p class="reminder"><span class="r-icon" aria-hidden="true">📝</span><a href="#how-did-it-feel">Update progress on the message board below ↓</a></p>
+<section class="board">
+<h2 id="how-did-it-feel">How did this lesson feel?</h2>
+<div class="card feel"><p><strong>Too much, just right, or too easy?</strong> Tell me in a line or two below, and ask anything that wasn't clear. For example: <em>“Lesson 5: just right. I could still see the wave at 8 samples and 3 bits.”</em></p><p>Be honest. If a lesson is too much, we change the lesson, not you. Take your time; there is no rush.</p><p class="sign">Your coach</p></div>
+<p class="quiet-note">Sign in with your GitHub account to post, or just tap a reaction. Posts are public, so never share passwords, keys, IP addresses or personal details.</p>
+<script src="https://giscus.app/client.js"
+ data-repo="wdigi/tony" data-repo-id="R_kgDOV5dORw"
+ data-category="Announcements" data-category-id="DIC_kwDOV5dOR84DL1hi"
+ data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0"
+ data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy"
+ crossorigin="anonymous" async></script>
+</section>
+</div></main>
+<footer><div class="wrap">DiGiKits Inc. · Training materials · Work at your own pace.</div></footer>
+<script>
+/* Light sensor → 12-bit ADC */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function upd() {
+    var p = +$("light").value / 100, v = p * 3.3, n = Math.round(v / 3.3 * 4095);
+    $("lightO").textContent = Math.round(p * 100) + "%";
+    $("vBar").setAttribute("width", (560 * p).toFixed(1)); $("nBar").setAttribute("width", (560 * n / 4095).toFixed(1));
+    $("oV").textContent = v.toFixed(2) + " V"; $("oN").textContent = n;
+    $("oB").textContent = n.toString(2).padStart(12, "0").replace(/(\d{4})(?=\d)/g, "$1 ");
+    $("oH").textContent = "0x" + n.toString(16).toUpperCase().padStart(3, "0");
+  }
+  $("light").addEventListener("input", upd); upd();
+})();
+/* Sampling explorer */
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, svg = $("sampSvg");
+  var X0 = 20, X1 = 580, Y0 = 20, Y1 = 190;
+  function sig(t) { return 0.5 + 0.32 * Math.sin(2 * Math.PI * 1.5 * t) + 0.14 * Math.sin(2 * Math.PI * 5 * t + 0.6); }
+  function X(t) { return X0 + t * (X1 - X0); } function Y(v) { return Y1 - v * (Y1 - Y0); }
+  function draw() {
+    var n = +$("rate").value, bits = +$("bits").value, levels = Math.pow(2, bits);
+    $("rateO").textContent = n; $("bitsO").textContent = bits + " bits";
+    var h = "";
+    if (levels <= 32) for (var k = 0; k <= levels; k++) { var gy = Y(k / levels); h += '<line class="grid" x1="' + X0 + '" x2="' + X1 + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '"/>'; }
+    var d = ""; for (var i = 0; i <= 300; i++) { var t = i / 300; d += (i ? "L" : "M") + X(t).toFixed(1) + " " + Y(sig(t)).toFixed(1); }
+    h += '<path class="wave" d="' + d + '"/>';
+    var st = "", dots = "";
+    for (var j = 0; j < n; j++) {
+      var t0 = j / n, t1 = (j + 1) / n, q = Math.min(levels - 1, Math.floor(sig(t0) * levels)), qy = Y((q + 0.5) / levels);
+      st += (j ? "L" : "M") + X(t0).toFixed(1) + " " + qy.toFixed(1) + " L" + X(t1).toFixed(1) + " " + qy.toFixed(1);
+      dots += '<circle class="dot" cx="' + X(t0).toFixed(1) + '" cy="' + Y(sig(t0)).toFixed(1) + '" r="3.5"/>';
+    }
+    h += '<path class="stairs" d="' + st + '"/>' + dots;
+    h += '<text x="' + X0 + '" y="212" font-size="12" fill="var(--muted)">time →</text><text x="' + X1 + '" y="212" font-size="12" text-anchor="end" fill="var(--muted)">' + levels + " possible levels</text>";
+    svg.innerHTML = h;
+    var verdict = (n < 10 || bits < 4) ? "Rough copy: the computer would miss real detail." : (n >= 30 && bits >= 8) ? "Very close copy: almost nothing is lost." : "Usable copy: the shape is there, some detail is lost.";
+    $("sampSay").textContent = n + " samples, " + bits + " bits (" + levels + " levels). " + verdict;
+  }
+  $("rate").addEventListener("input", draw); $("bits").addEventListener("input", draw); draw();
+})();
+</script>
+<script src="../assets/quiz-data.js" defer></script>
+<script src="../assets/quiz.js" defer></script>
+<script src="../assets/progress-config.js" defer></script>
+<script src="../assets/account.js" defer></script>
+<script src="../assets/progress.js" defer></script>
+<script src="../assets/pronounce.js?v=20261206b" defer></script>
+<script src="../assets/read-aloud.js?v=20261206b" defer></script>
+<script src="../assets/voice-anim.js?v=20261206b" defer></script>
+</body>
+</html>

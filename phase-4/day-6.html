@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Phase 4 · Day 6: 3D on the web, part 1 · DiGiKits Support Training</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="../index.html">DiGiKits Support Training</a>
+<nav><a href="../index.html">Plan</a><a href="../lessons.html">Lessons</a><a href="../coop.html">Co-op</a><a href="../kit.html">Kit</a><a href="../tools.html">Tools</a><a href="../board.html">Board</a><a href="../search.html">Search</a></nav>
+</div></header>
+<main><div class="wrap">
+<p style="color:var(--muted);margin:0">Phase 4 · Day 6</p><h1>3D on the web, part 1</h1>
+<p class="lead">Show a 3D scene in a web browser, the way DiGiKits 3D showrooms and demos work.</p>
+<p class="reminder"><span class="r-icon" aria-hidden="true">📝</span><a href="#how-did-it-feel">Update progress on the message board below ↓</a></p>
+<figure class="va">
+<script type="application/json" class="va-spec">{"t": "hub", "items": [["Three.js scene", "3D in a web page"], ["Camera", "where you look from"], ["Lights", "so you can see"], ["Model", "shapes and materials"], ["Render loop", "every frame"]], "tag": "3D in any web browser", "lines": ["Three.js puts a 3D scene inside a web page. That is how DiGiKits showrooms work.", "A camera decides where you look from.", "Lights make the shapes visible.", "Models are shapes, with materials and colours.", "And the render loop draws everything again, sixty times a second.", "Scene, camera, lights, model, loop. 3D in any web browser."]}</script>
+</figure>
+
+<h2 id="practice-three-js">Practice (Three.js)</h2>
+<p>Create <code>index.html</code> and open it through a simple local server (<code>python3 -m http.server</code>):</p>
+<pre><code>&lt;script type="importmap"&gt;
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+&lt;/script&gt;
+&lt;script type="module"&gt;
+import * as THREE from "three";
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(2, 2, 3); camera.lookAt(0, 0, 0);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+const sun = new THREE.DirectionalLight(0xffffff, 1); sun.position.set(3, 5, 2); scene.add(sun);
+const box = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0x1f6feb }));
+scene.add(box);
+renderer.setAnimationLoop(() =&gt; { box.rotation.y += 0.01; renderer.render(scene, camera); });
+&lt;/script&gt;</code></pre>
+<figure class="fig"><svg class="d" viewBox="0 0 680 240" role="img" aria-label="The parts of a Three.js scene"><defs><marker id="k121n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar"/></marker><marker id="k121a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-a"/></marker><marker id="k121g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-g"/></marker><marker id="k121r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-r"/></marker><marker id="k121w" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-w"/></marker><marker id="k121v" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-v"/></marker></defs><rect x="250" y="14" width="180" height="40" rx="8" class="b-a" /><text x="340.0" y="38.34" font-size="14" text-anchor="middle" font-weight="600">scene</text><rect x="30" y="90" width="180" height="56" rx="8" class="b" /><text x="120.0" y="114.98" font-size="14" text-anchor="middle" font-weight="600">camera</text><text x="120.0" y="130.52500000000003" font-size="11.5" text-anchor="middle" class="q">position (2, 2, 3)</text><path d="M340 56L120 88" class="ln-a" marker-end="url(#k121a)"/><rect x="250" y="90" width="180" height="56" rx="8" class="b" /><text x="340.0" y="114.98" font-size="14" text-anchor="middle" font-weight="600">lights</text><text x="340.0" y="130.52500000000003" font-size="11.5" text-anchor="middle" class="q">ambient + sun</text><path d="M340 56L340 88" class="ln-a" marker-end="url(#k121a)"/><rect x="470" y="90" width="180" height="56" rx="8" class="b" /><text x="560.0" y="114.98" font-size="14" text-anchor="middle" font-weight="600">mesh</text><text x="560.0" y="130.52500000000003" font-size="11.5" text-anchor="middle" class="q">geometry + material</text><path d="M340 56L560 88" class="ln-a" marker-end="url(#k121a)"/><rect x="250" y="180" width="180" height="46" rx="8" class="b-g" /><text x="340.0" y="200.3" font-size="14" text-anchor="middle" font-weight="600">renderer</text><text x="340.0" y="215.37000000000003" font-size="11" text-anchor="middle" class="q">draws 60× a second</text><path d="M120 148L300 178" class="ln-g" marker-end="url(#k121g)"/><path d="M560 148L380 178" class="ln-g" marker-end="url(#k121g)"/><text x="560" y="210" font-size="12.5" text-anchor="middle" class="q">canvas on the page</text><path d="M432 203L500 203" class="ln" marker-end="url(#k121n)"/></svg><figcaption>Like a film set: a <b>scene</b> holds the actors (meshes) and lights, a <b>camera</b> looks, the <b>renderer</b> films.</figcaption></figure>
+
+<figure class="fig"><svg class="d" viewBox="0 0 680 180" role="img" aria-label="The camera looks at the box"><defs><marker id="k122n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar"/></marker><marker id="k122a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-a"/></marker><marker id="k122g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-g"/></marker><marker id="k122r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-r"/></marker><marker id="k122w" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-w"/></marker><marker id="k122v" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-v"/></marker></defs><rect x="440" y="70" width="70" height="70" rx="4" class="b-a" /><path d="M440 70L470 50H540L510 70ZM510 70L540 50V120L510 140Z" class="b-a" /><text x="490" y="166" font-size="12.5" text-anchor="middle" font-weight="600">box at (0, 0, 0)</text><rect x="80" y="70" width="50" height="34" rx="4" class="f-ink" /><circle cx="140" cy="87" r="10" class="f-ink" /><text x="105" y="130" font-size="12.5" text-anchor="middle" font-weight="600">camera (2, 2, 3)</text><path d="M150 87L440 50M150 87L440 150" class="ln-a dash" /><text x="300" y="50" font-size="12" text-anchor="middle" class="a">field of view 50°</text><text x="620" y="100" font-size="12" text-anchor="middle" class="q"><tspan x="620" dy="0.0">rotation.y</tspan><tspan x="620" dy="15.6">+= 0.01</tspan><tspan x="620" dy="15.6">every frame</tspan></text></svg><figcaption><code>camera.lookAt(0, 0, 0)</code> points it at the middle; the loop turns the box a little each frame.</figcaption></figure>
+
+
+<h2 id="resize">Keep it sharp when the window changes</h2>
+<pre><code>addEventListener("resize", () =&gt; {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));   // sharp, but not too heavy</code></pre>
+
+<h2 id="lights-materials">Lights and materials</h2>
+<figure class="fig"><svg class="d" viewBox="0 0 680 135" role="img" aria-label="Four kinds of light in Three.js"><defs><marker id="x10n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar"/></marker><marker id="x10a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-a"/></marker><marker id="x10g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-g"/></marker><marker id="x10r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-r"/></marker><marker id="x10w" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-w"/></marker><marker id="x10v" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-v"/></marker></defs><rect x="20.0" y="14.0" width="148.0" height="95.0" rx="10" class="b" /><text x="94.0" y="40.0" font-size="13.5" text-anchor="middle" font-weight="700">Ambient</text><text x="94.0" y="62.0" font-size="12" text-anchor="middle" class="q">soft light from</text><text x="94.0" y="78.2" font-size="12" text-anchor="middle" class="q">everywhere, no</text><text x="94.0" y="94.4" font-size="12" text-anchor="middle" class="q">shadows</text><rect x="184.0" y="14.0" width="148.0" height="95.0" rx="10" class="b-w" /><text x="258.0" y="40.0" font-size="13.5" text-anchor="middle" class="w" font-weight="700">Directional</text><text x="258.0" y="62.0" font-size="12" text-anchor="middle" class="q">like the sun:</text><text x="258.0" y="78.2" font-size="12" text-anchor="middle" class="q">parallel rays,</text><text x="258.0" y="94.4" font-size="12" text-anchor="middle" class="q">can cast shadows</text><rect x="348.0" y="14.0" width="148.0" height="95.0" rx="10" class="b-a" /><text x="422.0" y="40.0" font-size="13.5" text-anchor="middle" class="a" font-weight="700">Point</text><text x="422.0" y="62.0" font-size="12" text-anchor="middle" class="q">a bulb: shines</text><text x="422.0" y="78.2" font-size="12" text-anchor="middle" class="q">in all directions</text><text x="422.0" y="94.4" font-size="12" text-anchor="middle" class="q">from one spot</text><rect x="512.0" y="14.0" width="148.0" height="95.0" rx="10" class="b-v" /><text x="586.0" y="40.0" font-size="13.5" text-anchor="middle" class="v" font-weight="700">Spot</text><text x="586.0" y="62.0" font-size="12" text-anchor="middle" class="q">a cone, like a</text><text x="586.0" y="78.2" font-size="12" text-anchor="middle" class="q">showroom spotlight</text></svg><figcaption>A showroom scene usually needs one soft ambient light plus one or two that give shape. <b>MeshStandardMaterial</b> with no light at all renders black.</figcaption></figure><div class="table-scroll"><table>
+<tr><th>Material setting</th><th>Does</th></tr>
+<tr><td><code>color</code></td><td>The base colour</td></tr>
+<tr><td><code>roughness</code> (0–1)</td><td>0 = mirror-shiny, 1 = matt</td></tr>
+<tr><td><code>metalness</code> (0–1)</td><td>How metal-like it looks</td></tr>
+</table></div>
+<pre><code>renderer.shadowMap.enabled = true;
+sun.castShadow = true;
+box.castShadow = true;
+floor.receiveShadow = true;     // shadows cost speed: use them where they matter</code></pre>
+
+<h2 id="loop">What happens every frame</h2>
+<figure class="fig"><svg class="d" viewBox="0 0 680 118" role="img" aria-label="The render loop runs about 60 times a second"><defs><marker id="x11n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar"/></marker><marker id="x11a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-a"/></marker><marker id="x11g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-g"/></marker><marker id="x11r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-r"/></marker><marker id="x11w" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-w"/></marker><marker id="x11v" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-v"/></marker></defs><rect x="20.0" y="20.0" width="140.5" height="78.0" rx="8" class="b-a" /><text x="90.2" y="44.0" font-size="13.5" text-anchor="middle" class="a" font-weight="700">Update</text><text x="90.2" y="64.0" font-size="12" text-anchor="middle" class="q">move, turn,</text><text x="90.2" y="80.2" font-size="12" text-anchor="middle" class="q">animate things</text><path d="M163.5 59.0L183.5 59.0" class="ln" marker-end="url(#x11n)"/><rect x="186.5" y="20.0" width="140.5" height="78.0" rx="8" class="b-v" /><text x="256.8" y="44.0" font-size="13.5" text-anchor="middle" class="v" font-weight="700">Render</text><text x="256.8" y="64.0" font-size="12" text-anchor="middle" class="q">the camera</text><text x="256.8" y="80.2" font-size="12" text-anchor="middle" class="q">takes a picture</text><path d="M330.0 59.0L350.0 59.0" class="ln" marker-end="url(#x11n)"/><rect x="353.0" y="20.0" width="140.5" height="78.0" rx="8" class="b-g" /><text x="423.2" y="44.0" font-size="13.5" text-anchor="middle" class="g" font-weight="700">Show</text><text x="423.2" y="64.0" font-size="12" text-anchor="middle" class="q">picture goes</text><text x="423.2" y="80.2" font-size="12" text-anchor="middle" class="q">on the screen</text><path d="M496.5 59.0L516.5 59.0" class="ln" marker-end="url(#x11n)"/><rect x="519.5" y="20.0" width="140.5" height="78.0" rx="8" class="b" /><text x="589.8" y="44.0" font-size="13.5" text-anchor="middle" font-weight="700">Again</text><text x="589.8" y="64.0" font-size="12" text-anchor="middle" class="q">next frame,</text><text x="589.8" y="80.2" font-size="12" text-anchor="middle" class="q">~16 ms later</text></svg><figcaption>Everything in the loop runs 60 times a second. Keep it light, especially on a Pi driving a Big Screen.</figcaption></figure><h2 id="debug-3d">When the page stays blank</h2>
+<p>Open the browser's developer tools (<kbd>F12</kbd>, or right-click → Inspect) and look at the <strong>Console</strong>. Three.js errors and typos show up there in red, with the line number.</p>
+
+<h2 id="with-claude">With Claude: a whole scene in one go</h2>
+
+<p>DiGiKits builds web pages and 3D scenes the "whole thing first" way: describe the complete scene in one message, let Claude build it all, look at it, then send one list of changes. In the Claude app the page appears right in the conversation, so you can turn it straight away.</p>
+<pre><code>Build a single HTML page with Three.js 0.170 (from a CDN, importmap):
+a small showroom room 6 x 4 m, 3 m high, light wood floor, white walls,
+a kitchen counter 2.4 x 0.6 x 0.9 m against the back wall,
+sunny daylight from a window on the left (directional light + soft ambient), shadows on the floor,
+orbit controls (no panning), auto-rotate when idle, resize handler.
+All sizes in metres as named constants at the top. Keep it under 50 000 triangles.</code></pre>
+<h3>When the page breaks</h3>
+<p>Open the browser console (Day 6 above), copy the red error exactly, and paste it to Claude with the line it points at. "It's blank" gets a guess; the exact error gets a fix.</p>
+<figure class="fig"><svg class="d" viewBox="0 0 680 118" role="img" aria-label="Asking for changes that work"><defs><marker id="x6n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar"/></marker><marker id="x6a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-a"/></marker><marker id="x6g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-g"/></marker><marker id="x6r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-r"/></marker><marker id="x6w" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-w"/></marker><marker id="x6v" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-v"/></marker></defs><rect x="20.0" y="14.0" width="202.7" height="78.0" rx="10" class="b-a" /><text x="121.3" y="40.0" font-size="13.5" text-anchor="middle" class="a" font-weight="700">Say what you see</text><text x="121.3" y="62.0" font-size="12" text-anchor="middle" class="q">"the counter floats</text><text x="121.3" y="78.2" font-size="12" text-anchor="middle" class="q">5 cm above the floor"</text><rect x="238.7" y="14.0" width="202.7" height="78.0" rx="10" class="b-g" /><text x="340.0" y="40.0" font-size="13.5" text-anchor="middle" class="g" font-weight="700">Say what you want</text><text x="340.0" y="62.0" font-size="12" text-anchor="middle" class="q">"counter sits on</text><text x="340.0" y="78.2" font-size="12" text-anchor="middle" class="q">the floor"</text><rect x="457.3" y="14.0" width="202.7" height="78.0" rx="10" class="b-w" /><text x="558.7" y="40.0" font-size="13.5" text-anchor="middle" class="w" font-weight="700">Say what must stay</text><text x="558.7" y="62.0" font-size="12" text-anchor="middle" class="q">"don't change the</text><text x="558.7" y="78.2" font-size="12" text-anchor="middle" class="q">lighting or camera"</text></svg><figcaption>The last one matters most: "be ambitious, with boundaries" (Phase 1 Day 2). Without it, Claude may tidy up things you liked.</figcaption></figure><div class="card"><p style="margin:0 0 6px"><strong>Before you accept Claude's work, check:</strong></p><ul style="margin:0"><li>It runs smoothly on the Pi kiosk, not only on your laptop.</li><li>Sizes are in metres and look right next to the 1 m grid.</li><li>You can explain every block of the code: ask Claude to walk you through what you don't understand.</li></ul></div>
+<h2 id="done-when">Done when</h2>
+<ul class="check"><li>A lit, rotating box in your browser</li><li>You changed its colour, size and the camera position</li><li>Your scene stays sharp and undistorted when you resize the window</li><li>You tried all four light types and changed roughness and metalness</li><li>A shadow falls on a floor</li><li>Claude built your whole showroom scene from one description, and you revised it with one list of changes</li><li>You fixed one error by pasting the exact console message</li></ul>
+<h3>More cases</h3>
+<p>Try each one before you open the answer.</p>
+<details class="card"><summary><strong>The page is blank and the console says the module couldn't be loaded, or mentions CORS.</strong></summary><p>You opened the file directly (file://). Serve it: <code>python3 -m http.server</code> and open <code>http://localhost:8000</code>.</p></details>
+<details class="card"><summary><strong>The box is completely black.</strong></summary><p>MeshStandardMaterial needs light. Add an ambient light and a directional light, or check the light is added to the scene.</p></details>
+<details class="card"><summary><strong>After resizing the window, the box is stretched.</strong></summary><p>The camera's aspect wasn't updated. Add the resize handler above.</p></details>
+<details class="card"><summary><strong>It runs smoothly on your laptop, jerky on the Pi.</strong></summary><p>Too much work per frame: fewer triangles, fewer shadows, lower pixel ratio. Always test on the Pi early.</p></details>
+<div class="pager"><a href="day-5.html">← Day 5: Script-driven 3D, part 2</a><a href="day-7.html">Day 7: 3D on the web, part 2 →</a></div>
+<p class="reminder"><span class="r-icon" aria-hidden="true">📝</span><a href="#how-did-it-feel">Update progress on the message board below ↓</a></p>
+<section class="board">
+<h2 id="how-did-it-feel">How did this lesson feel?</h2>
+<div class="card feel"><p><strong>Too much, just right, or too easy?</strong> Tell me in a line or two below, and ask anything that wasn't clear. For example: <em>“Phase 4 Day 6: just right. The drawings helped, the second part was hard.”</em></p><p>Be honest. If a lesson is too much, we change the lesson, not you. Take your time; there is no rush.</p><p class="sign">Your coach</p></div>
+<p class="quiet-note">Sign in with your GitHub account to post, or just tap a reaction. Posts are public, so never share passwords or personal details.</p>
+<script src="https://giscus.app/client.js"
+ data-repo="wdigi/tony" data-repo-id="R_kgDOV5dORw"
+ data-category="Announcements" data-category-id="DIC_kwDOV5dOR84DL1hi"
+ data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0"
+ data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy"
+ crossorigin="anonymous" async></script>
+</section>
+</div></main>
+<footer><div class="wrap">DiGiKits Inc. · Training materials · Work at your own pace.</div></footer>
+<script src="../assets/quiz-data.js" defer></script>
+<script src="../assets/quiz.js" defer></script>
+<script src="../assets/progress-config.js" defer></script>
+<script src="../assets/account.js" defer></script>
+<script src="../assets/progress.js" defer></script>
+<script src="../assets/pronounce.js?v=20261206b" defer></script>
+<script src="../assets/read-aloud.js?v=20261206b" defer></script>
+<script src="../assets/voice-anim.js?v=20261206b" defer></script>
+</body>
+</html>
